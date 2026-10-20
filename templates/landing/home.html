@@ -56,6 +56,18 @@
             font-family: 'DM Mono', monospace;
             letter-spacing: 0.12em;
         }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid #D8EAF1;
+        }
+        .glass-dark {
+            background: rgba(21, 26, 35, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
     </style>
 </head>
 <body class="selection:bg-brandBlue/20 selection:text-ink">
@@ -64,27 +76,28 @@
          FLOATING PILL NAVBAR (KALPKRAFTS DESIGN SYSTEM)
          ===================================================================== -->
     <header class="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-        <div class="mx-auto flex w-full max-w-[90rem] items-center justify-between px-6 py-6 lg:px-8 pointer-events-auto">
+        <div class="mx-auto flex w-full max-w-[90rem] items-center justify-between px-4 sm:px-6 py-4 sm:py-6 lg:px-8 pointer-events-auto">
             
             <!-- Left: Floating Brand Logo Pill -->
             <a href="{{ url_for('landing.home') }}" 
-               class="shrink-0 flex items-center rounded-full px-4 py-2 bg-white/90 backdrop-blur-xl border border-borderDefault shadow-lg shadow-borderDefault/40 hover:bg-white transition-all duration-300">
+               class="shrink-0 flex items-center rounded-full px-3.5 sm:px-4 py-2 bg-white/90 backdrop-blur-xl border border-borderDefault shadow-lg shadow-borderDefault/40 hover:bg-white transition-all duration-300">
                 <img src="{{ url_for('static', filename='images/pragati-by-kk-photoroom.png') }}" 
                      alt="Pragati by KalpKrafts" 
                      class="h-7 sm:h-8 lg:h-9 w-auto object-contain">
             </a>
 
             <!-- Right: Floating Nav Pill -->
-            <div class="flex items-center gap-2 rounded-full p-1.5 bg-white/90 backdrop-blur-xl border border-borderDefault shadow-lg shadow-borderDefault/40 transition-all duration-300">
-                <nav class="hidden md:flex items-center gap-1 px-2">
-                    <a href="#hero" class="rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Overview</a>
-                    <a href="#about" class="rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Platform</a>
-                    <a href="#modules" class="rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Modules</a>
-                    <a href="{{ url_for('landing.pricing') }}" class="rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Pricing</a>
-                    <a href="#evaluation" class="rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Access Protocol</a>
+            <div class="flex items-center gap-1.5 sm:gap-2 rounded-full p-1.5 bg-white/90 backdrop-blur-xl border border-borderDefault shadow-lg shadow-borderDefault/40 transition-all duration-300">
+                <nav class="hidden xl:flex items-center gap-1 px-2">
+                    <a href="#problems" class="rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Problems Solved</a>
+                    <a href="#features" class="rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Core Features</a>
+                    <a href="#roles" class="rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Roles &amp; Benefits</a>
+                    <a href="#trust" class="rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Trust</a>
+                    <a href="{{ url_for('landing.pricing') }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-textSec transition-colors duration-200 hover:bg-bgSoft hover:text-ink">Pricing</a>
+                    <a href="{{ url_for('auth.login') }}" class="rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-brandBlue transition-colors duration-200 hover:bg-brandBlue/10">Sign In</a>
                 </nav>
 
-                <a href="{{ url_for('landing.request_access') }}" 
+                <a href="#demo" 
                    class="specular-button specular-button--sm"
                    style="--sb-radius: 9999px; --sb-tint: #1D222D; --sb-tint-opacity: 1; --sb-text-color: #ffffff; background: #1D222D; border-radius: 9999px;"
                    data-radius="20"
@@ -94,7 +107,7 @@
                    data-thickness="1.2"
                    data-proximity="200">
                     <span class="specular-button__fx" aria-hidden="true"></span>
-                    <span class="specular-button__label text-[11px] font-bold uppercase tracking-wider text-white px-3.5 py-1.5">Request Access</span>
+                    <span class="specular-button__label text-[11px] font-bold uppercase tracking-wider text-white px-3 sm:px-3.5 py-1.5">Request Demo</span>
                 </a>
             </div>
         </div>
@@ -104,9 +117,9 @@
     <main class="relative z-10">
 
         <!-- =====================================================================
-             01. HERO (REACT BITS PATTERNWAVES BACKGROUND & EDITORIAL TYPOGRAPHY)
+             00. HERO (REACT BITS PATTERNWAVES BACKGROUND & EDITORIAL TYPOGRAPHY)
              ===================================================================== -->
-        <section id="hero" class="relative flex min-h-screen flex-col items-center justify-end pb-12 sm:pb-16 overflow-hidden bg-bgPage">
+        <section id="hero" class="relative flex h-screen max-h-[920px] min-h-[640px] flex-col items-center justify-end pb-12 sm:pb-16 overflow-hidden bg-bgPage">
             
             <!-- PatternWaves Dynamic Procedural Canvas (React Bits) -->
             <div class="absolute inset-0 z-0 bg-[#0A0C10]">
@@ -136,17 +149,23 @@
             <div class="relative z-10 w-full max-w-[90rem] px-6 lg:px-12 text-left sm:text-center">
                 <div class="flex flex-col items-start sm:items-center">
                     
-                    <h1 class="font-display text-[clamp(2.75rem,7vw,6.25rem)] font-extrabold tracking-tight text-white leading-[1.05] drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)] max-w-5xl">
+                    <!-- Eyebrow Pill -->
+                    <div class="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brandCyan text-[11px] font-bold font-mono-tag">
+                        <span class="w-2 h-2 rounded-full bg-brandSky animate-pulse"></span>
+                        <span>BY KALPKRAFTS TECHNOLOGIES</span>
+                    </div>
+
+                    <h1 class="font-display text-[clamp(2.5rem,6.5vw,5.75rem)] font-extrabold tracking-tight text-white leading-[1.05] drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)] max-w-5xl">
                         Engineering the future of academic operations.
                     </h1>
 
-                    <p class="-mt-1 sm:mt-3 max-w-2xl text-[1.05rem] sm:text-[1.18rem] leading-[1.6] text-white font-medium sm:mx-auto drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)]">
-                        Building intelligent educational platforms, automated attendance compliance engines, and structured departmental workspaces for modern institutions.
+                    <p class="mt-4 max-w-2xl text-[1.02rem] sm:text-[1.18rem] leading-[1.6] text-white/90 font-medium sm:mx-auto drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)]">
+                        Intelligent departmental operating system uniting real-time 75% attendance compliance, dynamic timetables, CIA grading, and verified curriculum vaults for forward-thinking institutions.
                     </p>
 
                     <!-- Hero Specular CTA Buttons -->
                     <div class="mt-8 flex flex-wrap items-center sm:justify-center gap-4 drop-shadow-[0_6px_10px_rgba(0,0,0,0.4)]">
-                        <a href="{{ url_for('landing.request_access') }}" 
+                        <a href="#demo" 
                            class="specular-button specular-button--lg"
                            style="--sb-radius: 9999px; --sb-tint: #2687E8; --sb-tint-opacity: 1; --sb-text-color: #ffffff; background: #2687E8; border-radius: 9999px;"
                            data-radius="22"
@@ -161,8 +180,8 @@
                            data-proximity="280">
                             <span class="specular-button__fx" aria-hidden="true"></span>
                             <span class="specular-button__label font-bold text-sm text-white px-4">
-                                <span>Request Institutional Access</span>
-                                <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+                                <span>Schedule Institutional Demo</span>
+                                <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                             </span>
                         </a>
                         
@@ -181,75 +200,19 @@
                            data-proximity="280">
                             <span class="specular-button__fx" aria-hidden="true"></span>
                             <span class="specular-button__label font-semibold text-sm text-white px-4">
-                                <i class="fa-solid fa-key text-brandSky mr-1"></i>
-                                <span>Enter Activation Key</span>
+                                <i class="fa-solid fa-key text-brandSky mr-1.5"></i>
+                                <span>Enter Campus Key</span>
                             </span>
                         </a>
                     </div>
 
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             02. MANIFESTO / ABOUT PRAGATI
-             ===================================================================== -->
-        <section id="about" class="py-24 lg:py-32 bg-bgPage">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 items-center">
-                    
-                    <!-- Left: Manifesto Text -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <span class="font-mono-tag text-[12px] font-extrabold tracking-widest text-brandBlue uppercase">
-                            ABOUT PRAGATI
-                        </span>
-                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight">
-                            The unified academic operating system designed for modern campuses.
-                        </h2>
-                        <p class="text-base sm:text-lg text-textSec leading-relaxed">
-                            Universities frequently struggle with fragmented portals: timetables on paper, attendance in separate registers, exam marks in spreadsheets, and study notes scattered across drives.
-                        </p>
-                        <p class="text-base sm:text-lg text-textSec leading-relaxed">
-                            Pragati unites faculty management, student tracking, attendance compliance engines, and departmental curriculum vaults into one responsive, high-precision environment.
-                        </p>
-                    </div>
-
-                    <!-- Right: Platform Architecture Card with Pattern Motif -->
-                    <div class="lg:col-span-5">
-                        <div class="relative overflow-hidden rounded-3xl border border-borderDefault bg-white shadow-lg p-6 sm:p-8 group">
-                            <!-- Ambient Heritage Pattern Motif Backdrop -->
-                            <div class="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-105"
-                                 style="background-image: url('{{ url_for('static', filename='images/pattern.png') }}');"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-white via-white/85 to-transparent"></div>
-                            
-                            <div class="relative z-10 space-y-4">
-                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandBlue/10 border border-brandBlue/20 text-brandBlue text-[11px] font-bold font-mono-tag">
-                                    <i class="fa-solid fa-shapes text-brandBlue"></i>
-                                    <span>PRAGATI SYSTEM ARCHITECTURE</span>
-                                </div>
-                                <h3 class="font-display text-xl font-extrabold text-ink">Engineered for absolute accuracy.</h3>
-                                
-                                <div class="space-y-3 pt-2">
-                                    <div class="p-4 rounded-xl bg-white/95 backdrop-blur-sm border border-borderDefault shadow-xs hover:border-brandSky transition-colors">
-                                        <div class="text-2xl font-extrabold text-ink font-display">100%</div>
-                                        <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag">Compliance Reliability</div>
-                                        <div class="text-xs text-textSec mt-1">Continuous automated 75% cutoff monitoring with live deficit computation.</div>
-                                    </div>
-
-                                    <div class="p-4 rounded-xl bg-white/95 backdrop-blur-sm border border-borderDefault shadow-xs hover:border-brandSky transition-colors">
-                                        <div class="text-2xl font-extrabold text-ink font-display">3-Tier Hierarchy</div>
-                                        <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag">Role-Gated Portals</div>
-                                        <div class="text-xs text-textSec mt-1">Segregated, high-security dashboards for Super Admin, Faculty, and Students.</div>
-                                    </div>
-
-                                    <div class="p-4 rounded-xl bg-white/95 backdrop-blur-sm border border-borderDefault shadow-xs hover:border-brandSky transition-colors">
-                                        <div class="text-2xl font-extrabold text-ink font-display">Zero Latency</div>
-                                        <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag">Curriculum Vaults</div>
-                                        <div class="text-xs text-textSec mt-1">Unit documentation, assignment submissions, and resume-reading checkpoints.</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Micro Social Proof Strip -->
+                    <div class="mt-8 flex items-center gap-6 text-xs text-white/70 font-mono-tag">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-brandSky"></i> RBAC Security</span>
+                        <span class="hidden sm:inline">&bull;</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-double text-brandSky"></i> 75% Statutory Rule</span>
+                        <span class="hidden sm:inline">&bull;</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-brandSky"></i> Zero-Lag Workspaces</span>
                     </div>
 
                 </div>
@@ -257,57 +220,167 @@
         </section>
 
         <!-- =====================================================================
-             04. SYSTEM MODULES (DARK CAPABILITIES STRIP)
+             01. THE PROBLEMS PRAGATI SOLVES
              ===================================================================== -->
-        <section id="modules" class="bg-ink py-24 lg:py-32 text-white">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <section id="problems" class="py-24 lg:py-32 bg-white relative overflow-hidden border-b border-borderDefault">
+            <!-- Background Heritage Pattern Accent -->
+            <div class="absolute -right-24 -top-24 w-[36rem] h-[36rem] opacity-[0.035] pointer-events-none rounded-full bg-cover bg-center"
+                 style="background-image: url('{{ url_for('static', filename='images/pattern.png') }}');"></div>
+
+            <div class="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
                 
-                <div class="mb-16 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
-                        <span class="font-mono-tag text-[12px] font-extrabold tracking-widest text-brandSky uppercase">
-                            CORE CAPABILITIES
-                        </span>
-                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mt-3">
-                            Built for complete institutional orchestration.
-                        </h2>
-                    </div>
-                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
-                        Every module is engineered with low latency, clear typography, and deterministic validation rules.
+                <div class="max-w-3xl mb-16 sm:mb-20">
+                    <span class="font-mono-tag text-[12px] font-extrabold tracking-widest text-brandBlue uppercase inline-flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                        THE ACADEMIC DILEMMA
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight mt-3">
+                        Why legacy campus management breaks down at scale.
+                    </h2>
+                    <p class="text-base sm:text-lg text-textSec mt-4 leading-relaxed">
+                        Colleges lose hundreds of faculty hours every semester to fragmented registers, disconnected spreadsheets, and last-minute audit panic. Pragati replaces bureaucratic friction with deterministic, automated precision.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Comparison Grid: Old Way vs Pragati Way -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     
-                    <div class="p-6 rounded-2xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-brandBlue/20 border border-brandBlue/40 text-brandSky flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-calendar-days"></i>
+                    <!-- Card 1: Attendance & Proxies -->
+                    <div class="p-8 rounded-3xl border border-borderDefault bg-bgPage/60 hover:bg-white hover:border-brandBlue/40 hover:shadow-xl hover:shadow-brandBlue/5 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center text-xl mb-6">
+                                <i class="fa-solid fa-user-xmark"></i>
+                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600 font-mono-tag">Legacy Reality</div>
+                            <h3 class="font-display text-xl font-bold text-ink mt-1">Paper Registers &amp; Proxy Rampancy</h3>
+                            <p class="text-xs text-textSec leading-relaxed mt-2.5">
+                                Physical sheets passed around lecture halls encourage proxy signatures. Calculating attendance percentages takes weeks of manual arithmetic, surprising students with exam detentions at the end of semester.
+                            </p>
                         </div>
-                        <h3 class="font-display text-lg font-bold text-white">Dynamic Timetable &amp; Roster</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Weekly lecture schedules, laboratory sessions, room allocations, and daily roster updates.</p>
+                        <div class="mt-6 pt-5 border-t border-borderDefault/80">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                Pragati Solution
+                            </div>
+                            <p class="text-xs text-ink font-semibold mt-1.5">
+                                60-second digital attendance roll call with live statutory 75% calculation, instant shortfall alerts, and tamper-proof session logs.
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="p-6 rounded-2xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-clipboard-user"></i>
+                    <!-- Card 2: Siloed Marks in Spreadsheets -->
+                    <div class="p-8 rounded-3xl border border-borderDefault bg-bgPage/60 hover:bg-white hover:border-brandBlue/40 hover:shadow-xl hover:shadow-brandBlue/5 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center text-xl mb-6">
+                                <i class="fa-solid fa-file-excel"></i>
+                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-600 font-mono-tag">Legacy Reality</div>
+                            <h3 class="font-display text-xl font-bold text-ink mt-1">Siloed Marks &amp; Spreadsheet Chaos</h3>
+                            <p class="text-xs text-textSec leading-relaxed mt-2.5">
+                                Continuous Internal Assessments (CIA), quiz scores, and lab practicals live on individual professors' laptops in unverified Excel sheets, prone to formula corruption, lost files, and zero student transparency.
+                            </p>
                         </div>
-                        <h3 class="font-display text-lg font-bold text-white">Attendance Engine</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Automated percentage tracking, mandatory 75% cutoff threshold alerts, and recovery metrics.</p>
+                        <div class="mt-6 pt-5 border-t border-borderDefault/80">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                Pragati Solution
+                            </div>
+                            <p class="text-xs text-ink font-semibold mt-1.5">
+                                Centralized, verified CIA &amp; GPA grade vaults with automated rollups, instantaneous transcript publishing, and zero calculation discrepancies.
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="p-6 rounded-2xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-400 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-book-bookmark"></i>
+                    <!-- Card 3: Compliance & Audit Panic -->
+                    <div class="p-8 rounded-3xl border border-borderDefault bg-bgPage/60 hover:bg-white hover:border-brandBlue/40 hover:shadow-xl hover:shadow-brandBlue/5 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 text-purple-600 flex items-center justify-center text-xl mb-6">
+                                <i class="fa-solid fa-file-shield"></i>
+                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-purple-600 font-mono-tag">Legacy Reality</div>
+                            <h3 class="font-display text-xl font-bold text-ink mt-1">NAAC / NBA Accreditation Panic</h3>
+                            <p class="text-xs text-textSec leading-relaxed mt-2.5">
+                                University and accreditation committee visits trigger weeks of frantic archival searches. Staff pull night shifts assembling paper course files, syllabi trackers, and attendance verification binders.
+                            </p>
                         </div>
-                        <h3 class="font-display text-lg font-bold text-white">Course Vaults &amp; Notes</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Unit materials, lecture documentation, assignment submissions, and resume-reading checkpoints.</p>
+                        <div class="mt-6 pt-5 border-t border-borderDefault/80">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                Pragati Solution
+                            </div>
+                            <p class="text-xs text-ink font-semibold mt-1.5">
+                                Continuous institutional audit readiness with one-click regulatory data exports, immutable timestamps, and permanent archival indexing.
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="p-6 rounded-2xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 space-y-4">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-chart-line"></i>
+                    <!-- Card 4: Scattered Notes & Lost Drive Links -->
+                    <div class="p-8 rounded-3xl border border-borderDefault bg-bgPage/60 hover:bg-white hover:border-brandBlue/40 hover:shadow-xl hover:shadow-brandBlue/5 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 text-brandBlue flex items-center justify-center text-xl mb-6">
+                                <i class="fa-solid fa-folder-tree"></i>
+                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag">Legacy Reality</div>
+                            <h3 class="font-display text-xl font-bold text-ink mt-1">Scattered Notes &amp; Expired Drives</h3>
+                            <p class="text-xs text-textSec leading-relaxed mt-2.5">
+                                Study materials, PPTs, and unit notes are scattered across disorganized WhatsApp groups, telegram channels, and expired Google Drive links. Students struggle to find authentic course materials before exams.
+                            </p>
                         </div>
-                        <h3 class="font-display text-lg font-bold text-white">Assessments &amp; GPA</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">CIA continuous internal assessments, mid-term grades, GPA transcripts, and performance analytics.</p>
+                        <div class="mt-6 pt-5 border-t border-borderDefault/80">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                Pragati Solution
+                            </div>
+                            <p class="text-xs text-ink font-semibold mt-1.5">
+                                Structured Unit 1–5 Digital Subject Vaults where faculty publish verified lecture notes, question banks, and reference documents directly to their batches.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Departmental Blindspots for HODs -->
+                    <div class="p-8 rounded-3xl border border-borderDefault bg-bgPage/60 hover:bg-white hover:border-brandBlue/40 hover:shadow-xl hover:shadow-brandBlue/5 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-xl mb-6">
+                                <i class="fa-solid fa-eye-slash"></i>
+                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 font-mono-tag">Legacy Reality</div>
+                            <h3 class="font-display text-xl font-bold text-ink mt-1">Administrative Blindspots</h3>
+                            <p class="text-xs text-textSec leading-relaxed mt-2.5">
+                                Deans and HODs have no live window into daily departmental operations: whether periods are happening on schedule, which subjects have poor attendance, or how faculty workloads are distributed.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-5 border-t border-borderDefault/80">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                Pragati Solution
+                            </div>
+                            <p class="text-xs text-ink font-semibold mt-1.5">
+                                Live Departmental Command Center offering bird's-eye metrics on lecture progress, faculty allocations, and automated low-attendance warnings.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Fragmented Portals & Disjointed Logins -->
+                    <div class="p-8 rounded-3xl border border-borderDefault bg-bgPage/60 hover:bg-white hover:border-brandBlue/40 hover:shadow-xl hover:shadow-brandBlue/5 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200 text-teal-600 flex items-center justify-center text-xl mb-6">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-teal-600 font-mono-tag">Legacy Reality</div>
+                            <h3 class="font-display text-xl font-bold text-ink mt-1">Bloated, Fractured Portals</h3>
+                            <p class="text-xs text-textSec leading-relaxed mt-2.5">
+                                Legacy ERP software from the 2000s with clunky interfaces, 15-second loading spinners, poor mobile responsiveness, and confusing multi-step forms that frustrate professors and students alike.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-5 border-t border-borderDefault/80">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                Pragati Solution
+                            </div>
+                            <p class="text-xs text-ink font-semibold mt-1.5">
+                                High-performance, low-latency, mobile-first academic operating system built with clean aesthetics, micro-interactions, and instant feedback.
+                            </p>
+                        </div>
                     </div>
 
                 </div>
@@ -316,66 +389,538 @@
         </section>
 
         <!-- =====================================================================
-             05. ONBOARDING & ACCESS PROTOCOL
+             02. CORE FEATURES
              ===================================================================== -->
-        <section id="evaluation" class="py-24 lg:py-32 bg-bgPage border-t border-borderDefault">
+        <section id="features" class="bg-ink py-24 lg:py-32 text-white relative overflow-hidden">
+            <!-- Ambient Pattern Glow in Background -->
+            <div class="absolute -left-20 -bottom-20 w-[40rem] h-[40rem] opacity-[0.04] pointer-events-none rounded-full bg-cover bg-center"
+                 style="background-image: url('{{ url_for('static', filename='images/pattern.png') }}');"></div>
+
+            <div class="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
+                
+                <div class="mb-16 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                    <div>
+                        <span class="font-mono-tag text-[12px] font-extrabold tracking-widest text-brandSky uppercase inline-flex items-center gap-2">
+                            <i class="fa-solid fa-microchip text-brandSky"></i>
+                            PRAGATI OPERATIONAL ENGINE
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mt-3">
+                            Six pillars powering institutional excellence.
+                        </h2>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        Every module is engineered with sub-second response times, deterministic calculation formulas, and rock-solid role boundaries.
+                    </p>
+                </div>
+
+                <!-- 6 Feature Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Feature 1: Attendance Compliance Engine -->
+                    <div class="p-8 rounded-3xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-brandSky transition-colors">
+                                Automated 75% Attendance Engine
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Live statutory threshold calculations per subject. Visual warning badges alert students whenever they dip below 75%, coupled with an intelligent deficit recovery calculator: <span class="text-brandSky font-mono">"Attend next 3 classes to regain eligibility."</span>
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-[10px] font-mono-tag font-semibold text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-emerald-400">75% Statutory Rule</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Deficit Guidance</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Audit-Locked</span>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2: Dynamic Timetable & Rosters -->
+                    <div class="p-8 rounded-3xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brandBlue/20 border border-brandBlue/40 text-brandSky flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-brandSky transition-colors">
+                                Dynamic Timetables &amp; Rosters
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Clash-free weekly schedule matrix supporting lectures, laboratory batch splits, and elective allocations. Live "Current &amp; Next Class" indicator gives faculty and students immediate clarity upon signing in.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-[10px] font-mono-tag font-semibold text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-brandSky">Clash-Free Matrix</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Lab Batch Splits</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Live Period Status</span>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: CIA & Gradebook Vault -->
+                    <div class="p-8 rounded-3xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-brandSky transition-colors">
+                                CIA Assessments &amp; GPA Engine
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Multi-component continuous internal evaluations (CIA 1, CIA 2, lab marks, assignments). Automated weighting and grade point conversion to SGPA/CGPA with immediate release control for HODs.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-[10px] font-mono-tag font-semibold text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-amber-400">Automated CIA</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">GPA Conversion</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Grade Curves</span>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4: Course Vaults & Digital Notes -->
+                    <div class="p-8 rounded-3xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/40 text-purple-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-brandSky transition-colors">
+                                Course Vaults &amp; Unit Notes
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Subject-specific document hubs organized systematically by Unit 1 to Unit 5. Faculty upload lecture handouts, sample papers, and project briefs; students access study guides in a single tap.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-[10px] font-mono-tag font-semibold text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-purple-400">Unit 1-5 Structured</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Verified Handouts</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Zero Lost Links</span>
+                        </div>
+                    </div>
+
+                    <!-- Feature 5: Multi-Tier Role Governance -->
+                    <div class="p-8 rounded-3xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-brandSky transition-colors">
+                                Multi-Tier Role-Gated Portals
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Fine-grained role permissions isolate Super Admins, HODs, Teaching Faculty, and Students into high-security workspaces. Actions and sensitive student records are strictly partitioned.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-[10px] font-mono-tag font-semibold text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-cyan-400">RBAC Isolation</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Zero Cross-Bleed</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Department Scoping</span>
+                        </div>
+                    </div>
+
+                    <!-- Feature 6: Audit-Ready Analytics & Exports -->
+                    <div class="p-8 rounded-3xl border border-slate-700/60 bg-bgDark hover:border-brandSky/60 transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-file-invoice"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-brandSky transition-colors">
+                                Audit-Ready Institutional Exports
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Instant generation of semester attendance shortage lists, exam hall ticket eligibility sheets, faculty workload distributions, and NAAC/NBA formatted compliance data packages in one click.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2 text-[10px] font-mono-tag font-semibold text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-rose-400">One-Click PDF/Excel</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">NAAC/NBA Ready</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800/80 text-slate-300">Immutable Logs</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             03. USER ROLES AND BENEFITS
+             ===================================================================== -->
+        <section id="roles" class="py-24 lg:py-32 bg-bgPage border-b border-borderDefault relative">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 
-                <div class="relative overflow-hidden rounded-3xl border border-borderDefault bg-white p-8 sm:p-14 shadow-sm">
-                    <!-- Subtle Heritage Pattern Watermark in Background -->
-                    <div class="absolute -right-16 -bottom-16 w-96 h-96 opacity-15 pointer-events-none rounded-full bg-cover bg-center [mask-image:radial-gradient(circle,black_40%,transparent_75%)]"
-                         style="background-image: url('{{ url_for('static', filename='images/pattern.png') }}');"></div>
+                <div class="max-w-3xl mb-16 sm:mb-20">
+                    <span class="font-mono-tag text-[12px] font-extrabold tracking-widest text-brandBlue uppercase inline-flex items-center gap-2">
+                        <i class="fa-solid fa-users-gear text-brandBlue"></i>
+                        PERSONA-DRIVEN PRODUCTIVITY
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight mt-3">
+                        Tailored workspaces for every campus stakeholder.
+                    </h2>
+                    <p class="text-base sm:text-lg text-textSec mt-4 leading-relaxed">
+                        Pragati is engineered around the daily workflows of educational institutions. Each user role gets dedicated tools that eliminate busywork and maximize high-value teaching and learning.
+                    </p>
+                </div>
 
-                    <div class="relative z-10 max-w-3xl">
-                        <span class="font-mono-tag text-[12px] font-extrabold tracking-widest text-brandBlue uppercase">
-                            CONTROLLED ONBOARDING
-                        </span>
-                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink leading-tight mt-3">
-                            Accessing the current evaluation phase.
-                        </h2>
-                        <p class="text-base text-textSec mt-3 leading-relaxed">
-                            Pragati is currently deployed under a managed access protocol for accredited institutions and academic departments.
-                        </p>
+                <!-- 4 Persona Showcase Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- Role 1: Super Admin / Principal -->
+                    <div class="p-8 sm:p-10 rounded-3xl border border-borderDefault bg-white shadow-sm hover:shadow-xl hover:border-brandBlue/50 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brandBlue/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110"></div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-14 h-14 rounded-2xl bg-brandBlue/10 border border-brandBlue/20 text-brandBlue flex items-center justify-center text-2xl">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-brandBlue/10 text-brandBlue text-[11px] font-bold font-mono-tag uppercase">
+                                    Campus Leadership
+                                </span>
+                            </div>
 
-                        <div class="mt-8 space-y-4 text-xs text-ink font-medium">
-                            <div class="flex items-start gap-4">
-                                <span class="w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center flex-shrink-0 text-xs font-mono">1</span>
-                                <div><strong class="text-ink font-bold">Submit Department Details:</strong> Fill out the institution evaluation form with your department and scope.</div>
-                            </div>
-                            <div class="flex items-start gap-4">
-                                <span class="w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center flex-shrink-0 text-xs font-mono">2</span>
-                                <div><strong class="text-ink font-bold">Administrative Review:</strong> The system administrator reviews the onboarding request and issues a cryptographic activation key.</div>
-                            </div>
-                            <div class="flex items-start gap-4">
-                                <span class="w-7 h-7 rounded-full bg-ink text-white font-bold flex items-center justify-center flex-shrink-0 text-xs font-mono">3</span>
-                                <div><strong class="text-ink font-bold">Activate &amp; Sign In:</strong> Enter the issued key on the activation page to unlock the workspace for your session.</div>
+                            <h3 class="font-display text-2xl font-extrabold text-ink">Super Admin &amp; Principal</h3>
+                            <p class="text-xs font-semibold text-textSec mt-1">Holistic institutional governance across all academic departments.</p>
+
+                            <div class="mt-6 space-y-3.5">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Campus-Wide Bird's-Eye Dashboard:</strong> Live macro statistics on student attendance, faculty counts, and active departmental sessions.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Automated Audit &amp; NAAC Prep:</strong> Immediate access to regulatory compliance reports without putting faculties through frantic document drills.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Multi-Department Oversight:</strong> Seamless supervision of HODs, faculty rosters, student enrollments, and institutional access controls.</span>
+                                </div>
                             </div>
                         </div>
 
+                        <div class="mt-8 pt-5 border-t border-borderDefault flex items-center justify-between text-xs font-semibold text-brandBlue">
+                            <span>Key Benefit: Complete compliance peace-of-mind</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- Role 2: Head of Department (HOD) -->
+                    <div class="p-8 sm:p-10 rounded-3xl border border-borderDefault bg-white shadow-sm hover:shadow-xl hover:border-brandSky/50 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brandSky/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110"></div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-2xl">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold font-mono-tag uppercase">
+                                    Academic Command
+                                </span>
+                            </div>
+
+                            <h3 class="font-display text-2xl font-extrabold text-ink">Head of Department (HOD)</h3>
+                            <p class="text-xs font-semibold text-textSec mt-1">Operational command of department syllabus, faculty, and student progress.</p>
+
+                            <div class="mt-6 space-y-3.5">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Active Lecture Tracking:</strong> Real-time visibility into classes currently in session and syllabus completion milestones.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Automated Attendance Shortfall Roster:</strong> Instantly view and export students falling below 75% cutoff across all department batches.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Faculty Workload &amp; Allocation:</strong> Manage subject allotments, timetable assignments, and departmental communication with clarity.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-borderDefault flex items-center justify-between text-xs font-semibold text-indigo-600">
+                            <span>Key Benefit: Zero manual follow-ups or lost rosters</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- Role 3: Teaching Faculty & Professors -->
+                    <div class="p-8 sm:p-10 rounded-3xl border border-borderDefault bg-white shadow-sm hover:shadow-xl hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110"></div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center text-2xl">
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-bold font-mono-tag uppercase">
+                                    Classroom Instruction
+                                </span>
+                            </div>
+
+                            <h3 class="font-display text-2xl font-extrabold text-ink">Teaching Faculty &amp; Professors</h3>
+                            <p class="text-xs font-semibold text-textSec mt-1">Focus on teaching, mentoring, and student engagement rather than administrative paperwork.</p>
+
+                            <div class="mt-6 space-y-3.5">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">60-Second Attendance Roll Call:</strong> Rapid one-tap attendance marking with bulk present/absent toggles directly from smartphone or laptop.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Syllabus-Aligned Notes Publishing:</strong> Upload Unit 1–5 PDF notes, problem sheets, and assignments directly into students' subject portals.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Effortless CIA Recording:</strong> Grade quizzes and midterms quickly; system handles weighting and calculation automatically.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-borderDefault flex items-center justify-between text-xs font-semibold text-emerald-600">
+                            <span>Key Benefit: Save 4+ hours of weekly clerical busywork</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- Role 4: Students & Scholars -->
+                    <div class="p-8 sm:p-10 rounded-3xl border border-borderDefault bg-white shadow-sm hover:shadow-xl hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110"></div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-14 h-14 rounded-2xl bg-purple-50 border border-purple-200 text-purple-600 flex items-center justify-center text-2xl">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-600 text-[11px] font-bold font-mono-tag uppercase">
+                                    Academic Autonomy
+                                </span>
+                            </div>
+
+                            <h3 class="font-display text-2xl font-extrabold text-ink">Students &amp; Scholars</h3>
+                            <p class="text-xs font-semibold text-textSec mt-1">Live visibility into academic standings, lecture notes, and exam qualification status.</p>
+
+                            <div class="mt-6 space-y-3.5">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Live Attendance Speedometer:</strong> Real-time percentage tracking per subject with exact calculation of classes needed to maintain 75%.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">24/7 Verified Subject Vault:</strong> Immediate access to faculty-approved unit notes, syllabi, and reference materials anytime.</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                                    <span class="text-xs text-ink"><strong class="font-bold">Transparent CIA &amp; Timetable:</strong> View verified internal marks, GPA breakdowns, and personalized daily schedules in one mobile view.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-borderDefault flex items-center justify-between text-xs font-semibold text-purple-600">
+                            <span>Key Benefit: Zero surprise detentions or lost study notes</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             04. A SHORT TRUST SECTION
+             ===================================================================== -->
+        <section id="trust" class="py-24 lg:py-32 bg-white relative border-b border-borderDefault overflow-hidden">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Left: Trust Manifesto -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="font-mono-tag text-[12px] font-extrabold tracking-widest text-emerald-600 uppercase inline-flex items-center gap-2">
+                            <i class="fa-solid fa-shield-check text-emerald-500"></i>
+                            INSTITUTIONAL TRUST &amp; COMPLIANCE
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight">
+                            Deterministic reliability built for statutory academic standards.
+                        </h2>
+                        <p class="text-base sm:text-lg text-textSec leading-relaxed">
+                            Academic credentials and student attendance data demand uncompromising integrity. Pragati is engineered from the ground up around strict regulatory compliance, cryptographic separation of duties, and audit-proof event logging.
+                        </p>
+
+                        <!-- Trust Pillars Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4">
+                            <div class="p-5 rounded-2xl bg-bgPage border border-borderDefault">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-sm mb-3">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                                <h4 class="font-display text-sm font-bold text-ink">UGC 75% Regulatory Norms</h4>
+                                <p class="text-xs text-textSec mt-1">Deterministic statutory formula enforcement compliant with national university standards.</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-bgPage border border-borderDefault">
+                                <div class="w-8 h-8 rounded-lg bg-brandBlue/10 text-brandBlue flex items-center justify-center text-sm mb-3">
+                                    <i class="fa-solid fa-key"></i>
+                                </div>
+                                <h4 class="font-display text-sm font-bold text-ink">Cryptographic RBAC</h4>
+                                <p class="text-xs text-textSec mt-1">Complete data isolation preventing unauthorized grade viewing or cross-department tampering.</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-bgPage border border-borderDefault">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm mb-3">
+                                    <i class="fa-solid fa-fingerprint"></i>
+                                </div>
+                                <h4 class="font-display text-sm font-bold text-ink">Tamper-Proof Audit Trails</h4>
+                                <p class="text-xs text-textSec mt-1">Every attendance toggle and mark revision is permanently indexed with operator timestamps.</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-bgPage border border-borderDefault">
+                                <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm mb-3">
+                                    <i class="fa-solid fa-server"></i>
+                                </div>
+                                <h4 class="font-display text-sm font-bold text-ink">99.98% High Availability</h4>
+                                <p class="text-xs text-textSec mt-1">Resilient cloud architecture designed to handle peak morning concurrent attendance bursts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Trust Metrics & Seal Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl border border-borderDefault bg-bgPage p-8 sm:p-10 shadow-lg overflow-hidden group">
+                            <!-- Background Subtle Pattern Motif -->
+                            <div class="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-multiply"
+                                 style="background-image: url('{{ url_for('static', filename='images/pattern.png') }}');"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-bgPage via-bgPage/85 to-transparent"></div>
+
+                            <div class="relative z-10 space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-borderDefault text-xs font-bold font-mono-tag text-ink">
+                                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                        VERIFIED ARCHITECTURE
+                                    </div>
+                                    <span class="text-xs font-mono-tag text-textSec">BY KALPKRAFTS</span>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="p-4 rounded-xl bg-white border border-borderDefault shadow-xs">
+                                        <div class="text-3xl font-extrabold text-ink font-display">100%</div>
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-brandBlue font-mono-tag">Audit-Ready Accuracy</div>
+                                        <div class="text-xs text-textSec mt-1">Zero discrepancies between classroom records, student apps, and examination registers.</div>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-white border border-borderDefault shadow-xs">
+                                        <div class="text-3xl font-extrabold text-ink font-display">0 Proxies</div>
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 font-mono-tag">Verified Digital Roll Calls</div>
+                                        <div class="text-xs text-textSec mt-1">Faculty-authenticated session check-ins eliminate phantom attendance signatures entirely.</div>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-white border border-borderDefault shadow-xs">
+                                        <div class="text-3xl font-extrabold text-ink font-display">256-Bit</div>
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-purple-600 font-mono-tag">Transport Encryption</div>
+                                        <div class="text-xs text-textSec mt-1">Institutional data protected under TLS 1.3 encryption and secure session gating.</div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 text-center">
+                                    <span class="text-[11px] font-mono-tag font-semibold text-textSec uppercase tracking-wider">
+                                        Compliant with Indian UGC &amp; Technical Board Standards
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             05. DEMO-REQUEST CTA
+             ===================================================================== -->
+        <section id="demo" class="py-24 lg:py-32 bg-bgPage relative overflow-hidden">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+                
+                <div class="relative overflow-hidden rounded-3xl border border-borderDefault bg-ink text-white p-8 sm:p-14 lg:p-16 shadow-2xl">
+                    
+                    <!-- Ambient Heritage Pattern Watermark -->
+                    <div class="absolute -right-20 -bottom-20 w-[34rem] h-[34rem] opacity-15 pointer-events-none rounded-full bg-cover bg-center"
+                         style="background-image: url('{{ url_for('static', filename='images/pattern.png') }}');"></div>
+                    
+                    <!-- Glow Highlights -->
+                    <div class="absolute -top-32 -left-32 w-80 h-80 bg-brandBlue/30 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 max-w-3xl">
+                        
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brandSky text-[11px] font-bold font-mono-tag mb-6">
+                            <span class="w-2 h-2 rounded-full bg-brandSky animate-pulse"></span>
+                            <span>EXPERIENCE PRAGATI LIVE</span>
+                        </div>
+
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                            Ready to modernize your institution's academic operations?
+                        </h2>
+
+                        <p class="text-base sm:text-lg text-slate-300 mt-4 leading-relaxed">
+                            Schedule a guided 20-minute consultation with our academic systems architects. See how Pragati eliminates paper attendance, automates CIA computation, and brings statutory peace-of-mind to your departments.
+                        </p>
+
+                        <!-- Key Assurances -->
+                        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-semibold text-slate-300 font-mono-tag">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-brandSky"></i>
+                                <span>Zero Hardware Setup</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-brandSky"></i>
+                                <span>Free Roster Migration</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-brandSky"></i>
+                                <span>Dedicated KalpKrafts Support</span>
+                            </div>
+                        </div>
+
+                        <!-- CTA Specular Action Buttons -->
                         <div class="mt-10 flex flex-wrap items-center gap-4">
                             <a href="{{ url_for('landing.request_access') }}" 
-                               class="specular-button specular-button--md"
-                               style="--sb-radius: 9999px; --sb-tint: #1D222D; --sb-tint-opacity: 1; --sb-text-color: #ffffff; background: #1D222D; border-radius: 9999px;"
-                               data-radius="20"
+                               class="specular-button specular-button--lg"
+                               style="--sb-radius: 9999px; --sb-tint: #2687E8; --sb-tint-opacity: 1; --sb-text-color: #ffffff; background: #2687E8; border-radius: 9999px;"
+                               data-radius="22"
                                data-line-color="#ffffff"
-                               data-base-color="#526579"
+                               data-base-color="#1963ad"
+                               data-intensity="1.3"
+                               data-shine-size="12"
+                               data-shine-fade="40"
+                               data-thickness="1.5"
+                               data-speed="0.35"
+                               data-follow-mouse="true"
+                               data-proximity="280">
+                                <span class="specular-button__fx" aria-hidden="true"></span>
+                                <span class="specular-button__label font-bold text-sm text-white px-5 py-1">
+                                    <span>Schedule Guided Demo</span>
+                                    <i class="fa-solid fa-calendar-check text-xs ml-2"></i>
+                                </span>
+                            </a>
+
+                            <a href="{{ url_for('landing.activate') }}" 
+                               class="specular-button specular-button--lg"
+                               style="--sb-radius: 9999px; --sb-tint: #ffffff; --sb-tint-opacity: 0.15; --sb-blur: 12px; --sb-text-color: #ffffff; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 9999px;"
+                               data-radius="22"
+                               data-line-color="#ffffff"
+                               data-base-color="#D8EAF1"
                                data-intensity="1.2"
                                data-proximity="250">
                                 <span class="specular-button__fx" aria-hidden="true"></span>
-                                <span class="specular-button__label text-xs font-bold uppercase tracking-wider text-white px-4">Request Campus Key &rarr;</span>
-                            </a>
-                            <a href="{{ url_for('landing.activate') }}" 
-                               class="specular-button specular-button--md"
-                               style="--sb-radius: 9999px; --sb-tint: #EDF8FB; --sb-tint-opacity: 1; --sb-text-color: #1D222D; background: #EDF8FB; border: 1px solid #D8EAF1; border-radius: 9999px;"
-                               data-radius="20"
-                               data-line-color="#2687E8"
-                               data-base-color="#D8EAF1"
-                               data-intensity="1.1"
-                               data-proximity="250">
-                                <span class="specular-button__fx" aria-hidden="true"></span>
-                                <span class="specular-button__label text-xs font-bold uppercase tracking-wider text-ink px-4">Enter Activation Key</span>
+                                <span class="specular-button__label font-semibold text-sm text-white px-4 py-1">
+                                    <i class="fa-solid fa-key text-brandSky mr-1.5"></i>
+                                    <span>Enter Campus Key</span>
+                                </span>
                             </a>
                         </div>
+
+                        <!-- Secondary Contact Callout -->
+                        <div class="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+                            Looking to pilot Pragati across multiple campuses? Connect directly with our institutional onboarding team at <span class="text-brandSky font-medium">contact@kalpkrafts.com</span>
+                        </div>
+
                     </div>
                 </div>
 
@@ -385,25 +930,224 @@
     </main>
 
     <!-- =====================================================================
-         06. FOOTER (CLEAN BRAND LOCKUP & SITEMAP)
+         06. FOOTER WITH KALPKRAFTS BRANDING AND LEGAL LINKS
          ===================================================================== -->
-    <footer class="border-t border-borderDefault bg-white py-12 text-xs text-textSec">
-        <div class="mx-auto max-w-7xl px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <img src="{{ url_for('static', filename='images/pragati-by-kk-photoroom.png') }}" alt="Pragati by KalpKrafts" class="h-8 w-auto object-contain">
-                <span class="text-borderDefault font-bold">&bull;</span>
-                <span class="font-medium">Institutional Academic Management Platform</span>
+    <footer class="border-t border-borderDefault bg-white text-ink pt-16 pb-12 relative overflow-hidden">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-borderDefault">
+                
+                <!-- Col 1: KalpKrafts Brand Identity -->
+                <div class="lg:col-span-2 space-y-4">
+                    <a href="{{ url_for('landing.home') }}" class="inline-block">
+                        <img src="{{ url_for('static', filename='images/pragati-by-kk-photoroom.png') }}" 
+                             alt="Pragati by KalpKrafts" 
+                             class="h-9 w-auto object-contain">
+                    </a>
+                    <p class="text-xs text-textSec leading-relaxed max-w-sm">
+                        Pragati is the flagship institutional academic operating system engineered by KalpKrafts Technologies. We build high-reliability digital platforms empowering modern colleges and universities to operate with deterministic precision.
+                    </p>
+                    
+                    <div class="pt-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-bgSoft border border-borderDefault text-[11px] text-textSec font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Engineered by KalpKrafts &bull; Bengaluru, India</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 2: Platform Architecture -->
+                <div class="space-y-3">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-brandBlue font-mono-tag">Platform</div>
+                    <ul class="space-y-2 text-xs text-textSec">
+                        <li><a href="#problems" class="hover:text-ink transition-colors">Problems Solved</a></li>
+                        <li><a href="#features" class="hover:text-ink transition-colors">Core Features</a></li>
+                        <li><a href="#roles" class="hover:text-ink transition-colors">User Roles &amp; Benefits</a></li>
+                        <li><a href="#trust" class="hover:text-ink transition-colors">Trust &amp; Compliance</a></li>
+                        <li><a href="{{ url_for('landing.pricing') }}" class="hover:text-ink transition-colors">Institutional Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Campuses & Portals -->
+                <div class="space-y-3">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-brandBlue font-mono-tag">Portals &amp; Access</div>
+                    <ul class="space-y-2 text-xs text-textSec">
+                        <li><a href="{{ url_for('auth.login') }}" class="hover:text-ink transition-colors">Student Portal</a></li>
+                        <li><a href="{{ url_for('auth.login') }}" class="hover:text-ink transition-colors">Faculty Workspace</a></li>
+                        <li><a href="{{ url_for('auth.login') }}" class="hover:text-ink transition-colors">HOD Command</a></li>
+                        <li><a href="{{ url_for('auth.login') }}" class="hover:text-ink transition-colors">Super Admin Center</a></li>
+                        <li><a href="{{ url_for('landing.activate') }}" class="hover:text-ink transition-colors">Key Activation Gate</a></li>
+                        <li><a href="#demo" class="hover:text-ink transition-colors">Request Campus Demo</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Legal & Governance -->
+                <div class="space-y-3">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-brandBlue font-mono-tag">Legal &amp; Compliance</div>
+                    <ul class="space-y-2 text-xs text-textSec">
+                        <li><button type="button" onclick="openLegalModal('privacy')" class="hover:text-ink transition-colors text-left">Privacy Policy</button></li>
+                        <li><button type="button" onclick="openLegalModal('terms')" class="hover:text-ink transition-colors text-left">Terms of Service</button></li>
+                        <li><button type="button" onclick="openLegalModal('security')" class="hover:text-ink transition-colors text-left">Security Architecture</button></li>
+                        <li><button type="button" onclick="openLegalModal('compliance')" class="hover:text-ink transition-colors text-left">Academic Regulations</button></li>
+                        <li><span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1.5"><i class="fa-solid fa-shield-check"></i> SOC-2 &amp; FERPA Aligned</span></li>
+                    </ul>
+                </div>
+
             </div>
-            <div class="flex items-center gap-6 font-bold text-[11px] uppercase tracking-wider">
-                <a href="{{ url_for('landing.request_access') }}" class="hover:text-ink transition">Request Access</a>
-                <a href="{{ url_for('landing.activate') }}" class="hover:text-ink transition">Activate Key</a>
-                <a href="{{ url_for('auth.login') }}" class="hover:text-ink transition">Sign In</a>
+
+            <!-- Bottom Row: Copyright & Status -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-textSec">
+                <div class="flex items-center gap-2">
+                    <span>&copy; 2026 <strong>KalpKrafts Technologies Pvt. Ltd.</strong> All rights reserved.</span>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <span class="inline-flex items-center gap-1.5 text-emerald-600 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Systems Operational (99.98% Uptime)</span>
+                    </span>
+                    <a href="#hero" class="hover:text-ink transition-colors flex items-center gap-1 font-semibold">
+                        <span>Top</span>
+                        <i class="fa-solid fa-arrow-up text-[10px]"></i>
+                    </a>
+                </div>
             </div>
+
         </div>
     </footer>
 
-    <!-- Interactive Component Engines (React Bits) -->
+    <!-- =====================================================================
+         LEGAL MODAL DIALOG (PRIVACY, TERMS, SECURITY, COMPLIANCE)
+         ===================================================================== -->
+    <div id="legalModal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-3xl border border-borderDefault shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-5 border-b border-borderDefault flex items-center justify-between bg-bgSoft/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-brandBlue/10 text-brandBlue flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-scale-balanced" id="legalModalIcon"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-ink text-lg" id="legalModalTitle">Institutional Policy</h3>
+                        <p class="text-[11px] font-mono-tag text-textSec uppercase">KalpKrafts Legal &amp; Governance Charter</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeLegalModal()" class="w-8 h-8 rounded-full bg-white border border-borderDefault hover:bg-slate-100 text-textSec hover:text-ink flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Tabs -->
+            <div class="p-6 overflow-y-auto text-xs leading-relaxed text-textSec space-y-4" id="legalModalBody">
+                <!-- Content dynamically populated via JS -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-borderDefault bg-bgPage flex items-center justify-between">
+                <span class="text-[11px] text-textSec font-mono-tag">Pragati Academic OS &bull; KalpKrafts</span>
+                <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-full bg-ink text-white font-bold text-xs hover:bg-slate-800 transition">
+                    Acknowledge &amp; Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Content Templates (Hidden) -->
+    <template id="tpl-privacy">
+        <h4 class="font-display font-bold text-sm text-ink mb-2">Institutional Data Privacy &amp; Confidentiality</h4>
+        <p>KalpKrafts Technologies respects the sovereignty and confidentiality of higher education institutions, educators, and scholars. Student records, attendance histories, and assessment grades remain strictly the intellectual and institutional property of the subscribing university or college.</p>
+        <p class="font-semibold text-ink mt-3">1. Zero Commercialization of Academic Data</p>
+        <p>We do not sell, rent, monetize, or profile student or faculty information for third-party advertising or commercial intelligence under any circumstance.</p>
+        <p class="font-semibold text-ink mt-3">2. Cryptographic Storage &amp; Isolation</p>
+        <p>All institutional data is stored in isolated multi-tenant relational partitions. Sensitive access keys, credential digests, and semester rosters are encrypted in transit via TLS 1.3 and at rest with AES-256 standard.</p>
+        <p class="font-semibold text-ink mt-3">3. Data Retention &amp; Portability</p>
+        <p>Institutional administrators maintain permanent rights to export all attendance records, CIA scorecards, and faculty rosters in open formats (CSV, PDF, Excel) at any time with zero vendor lock-in.</p>
+    </template>
+
+    <template id="tpl-terms">
+        <h4 class="font-display font-bold text-sm text-ink mb-2">Terms of Institutional Service</h4>
+        <p>These terms govern authorized access to the Pragati Academic Operating System provided by KalpKrafts Technologies Pvt. Ltd.</p>
+        <p class="font-semibold text-ink mt-3">1. Authorized Institutional Usage</p>
+        <p>Access keys issued during evaluation or subscription are strictly non-transferable and designated exclusively for the authorized educational department or campus specified in the onboarding agreement.</p>
+        <p class="font-semibold text-ink mt-3">2. Role Responsibility &amp; Academic Integrity</p>
+        <p>Faculty and administrative users agree to record attendance and continuous evaluation marks in good faith adhering to institutional rules. Tampering or misuse of credential delegation constitutes grounds for immediate suspension.</p>
+        <p class="font-semibold text-ink mt-3">3. Service Availability SLA</p>
+        <p>KalpKrafts maintains a 99.9% target uptime availability during active academic semesters, excluding scheduled maintenance notified 48 hours in advance.</p>
+    </template>
+
+    <template id="tpl-security">
+        <h4 class="font-display font-bold text-sm text-ink mb-2">Security &amp; RBAC Architecture</h4>
+        <p>Pragati implements military-grade Role-Based Access Control (RBAC) designed specifically for universities:</p>
+        <ul class="list-disc pl-5 space-y-1.5 mt-2">
+            <li><strong>Role Separation:</strong> Super Admins, HODs, Teaching Faculty, and Students operate under discrete cryptographic context boundaries. Students cannot query unreleased internal marks or modify attendance records.</li>
+            <li><strong>Session Integrity:</strong> Hardened cookies with SameSite=Lax, HttpOnly protection, and automatic idle invalidation protect campus workstations.</li>
+            <li><strong>Audit Logging:</strong> Every attendance modification and continuous assessment update generates an immutable timestamped log record linked to the operator's account.</li>
+        </ul>
+    </template>
+
+    <template id="tpl-compliance">
+        <h4 class="font-display font-bold text-sm text-ink mb-2">Academic Statutory Compliance (UGC &amp; State Norms)</h4>
+        <p>Pragati's attendance and examination eligibility engine adheres to the statutory mandates prescribed by higher education regulatory authorities:</p>
+        <ul class="list-disc pl-5 space-y-1.5 mt-2">
+            <li><strong>Mandatory 75% Attendance Rule:</strong> Automatic continuous percentage calculation based on actual conducted periods, giving students real-time shortfall recovery metrics.</li>
+            <li><strong>Continuous Internal Assessment (CIA):</strong> Weighted internal assessment frameworks designed for automated aggregation into semester Grade Point Averages (GPA).</li>
+            <li><strong>Accreditation Ready:</strong> Pre-indexed audit reports formatted to comply with NAAC (Criteria 1, 2 &amp; 6) and NBA institutional documentation guidelines.</li>
+        </ul>
+    </template>
+
+    <!-- Interactive Component Engines (React Bits & Modal Script) -->
     <script src="{{ url_for('static', filename='js/specular-button.js') }}"></script>
     <script src="{{ url_for('static', filename='js/pattern-waves.js') }}"></script>
+
+    <script>
+        function openLegalModal(tab) {
+            const modal = document.getElementById('legalModal');
+            const body = document.getElementById('legalModalBody');
+            const title = document.getElementById('legalModalTitle');
+            const icon = document.getElementById('legalModalIcon');
+
+            let tplId = 'tpl-privacy';
+            let titleText = 'Privacy Policy';
+            let iconClass = 'fa-solid fa-shield-halved';
+
+            if (tab === 'terms') {
+                tplId = 'tpl-terms';
+                titleText = 'Terms of Institutional Service';
+                iconClass = 'fa-solid fa-file-contract';
+            } else if (tab === 'security') {
+                tplId = 'tpl-security';
+                titleText = 'Security & RBAC Architecture';
+                iconClass = 'fa-solid fa-lock';
+            } else if (tab === 'compliance') {
+                tplId = 'tpl-compliance';
+                titleText = 'Academic Statutory Compliance';
+                iconClass = 'fa-solid fa-building-columns';
+            }
+
+            const tpl = document.getElementById(tplId);
+            if (tpl) {
+                body.innerHTML = tpl.innerHTML;
+                title.textContent = titleText;
+                icon.className = iconClass;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legalModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close on ESC or backdrop click
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLegalModal();
+        });
+        document.getElementById('legalModal').addEventListener('click', function(e) {
+            if (e.target === this) closeLegalModal();
+        });
+    </script>
 </body>
 </html>
