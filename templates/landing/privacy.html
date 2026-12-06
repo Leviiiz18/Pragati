@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy &amp; DPDP Compliance — Pragati by KalpKrafts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.min.css') }}?v=4.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="{{ url_for('landing.home') }}" class="flex items-center gap-2">
+                <img src="{{ url_for('static', filename='images/pragati-by-kk-photoroom.png') }}" alt="Pragati by KalpKrafts" class="h-8 w-auto object-contain">
+            </a>
+            <div class="flex items-center gap-4 text-xs font-bold">
+                <a href="{{ url_for('landing.terms') }}" class="text-slate-600 hover:text-indigo-600 transition">Terms of Service</a>
+                <a href="{{ url_for('auth.login') }}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white transition">Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-6 py-12 space-y-8">
+        <div class="space-y-2 border-b border-slate-200 pb-6">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-shield-halved"></i>
+                DPDP Act (2023) Aligned Policy
+            </span>
+            <h1 class="text-3xl font-black text-slate-900 tracking-tight">Privacy Policy &amp; Institutional Data Governance</h1>
+            <p class="text-xs text-slate-500">Effective Date: December 2026 &bull; Published by KalpKrafts Technologies Pvt. Ltd. (Bengaluru, India)</p>
+        </div>
+
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 sm:p-10 space-y-6 text-sm leading-relaxed text-slate-600">
+            <section class="space-y-2">
+                <h2 class="text-base font-extrabold text-slate-900">1. Data Fiduciary &amp; Data Processor Roles (DPDP Act, 2023)</h2>
+                <p>Under India's Digital Personal Data Protection Act, 2023 (DPDP Act), the subscribing educational institution (college or university) acts as the <strong>Data Fiduciary</strong> for student, faculty, and administrative records. KalpKrafts Technologies acts strictly as a <strong>Data Processor</strong> operating on documented institutional instructions.</p>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-base font-extrabold text-slate-900">2. Information Collected &amp; Purpose Limitation</h2>
+                <p>Pragati processes only the academic and operational records necessary to deliver institutional governance:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Identity &amp; Academic Records:</strong> Name, institutional email, Registration/Employee ID, department, degree program, semester, attendance logs, CIA marks, and CGPA.</li>
+                    <li><strong>Optional Contact Details:</strong> Phone numbers, parent/guardian emergency contacts, and addresses entered by the institution or user.</li>
+                    <li><strong>Uploaded Academic Materials:</strong> Lecture notes, assignment submissions, and supporting attendance review documents stored in private, access-controlled object storage.</li>
+                    <li><strong>Security &amp; Audit Logs:</strong> Authentication timestamps, IP addresses, and immutable audit trail records for statutory NAAC/NBA accountability.</li>
+                </ul>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-base font-extrabold text-slate-900">3. Zero Commercialization &amp; Protection of Minors</h2>
+                <p>KalpKrafts never sells, rents, profiles, or shares student or faculty personal data for behavioral advertising, third-party marketing, or commercial data brokerage. For students under 18 years of age, the subscribing institution obtains verifiable parent/guardian consent during admission prior to onboarding records into Pragati.</p>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-base font-extrabold text-slate-900">4. Security Controls &amp; Tenant Isolation</h2>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Dedicated single-tenant database deployment per subscribing college prevents cross-institution data exposure.</li>
+                    <li>Passwords are stored exclusively as salted bcrypt cryptographic digests; sessions use `HttpOnly`, `SameSite=Lax`, and TLS-enforced `Secure` cookies.</li>
+                    <li>Uploaded documents are validated by file signature (magic bytes), stored outside public web roots, and served only via authenticated ownership/role checks and short-lived pre-signed URLs.</li>
+                </ul>
+            </section>
+
+            <section class="space-y-2">
+                <h2 class="text-base font-extrabold text-slate-900">5. Data Principal Rights, Retention &amp; Portability</h2>
+                <p>Institutions retain 100% ownership of their records and may export complete attendance, CIA, student, faculty, and audit datasets in open Excel (`.xlsx`) formats at any time. Students and faculty may request correction or erasure of personal data through their Institutional Administrator, or escalate unresolved privacy concerns directly to our Grievance Officer.</p>
+            </section>
+
+            <section class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <h2 class="text-sm font-extrabold text-slate-900">6. Grievance Officer &amp; Privacy Contact</h2>
+                <p class="text-xs text-slate-600">
+                    <strong>KalpKrafts Data Privacy &amp; Grievance Desk</strong><br>
+                    Email: <a href="mailto:grievance@kalpkrafts.com" class="text-indigo-600 font-bold hover:underline">grievance@kalpkrafts.com</a> &bull; General: <a href="mailto:contact@kalpkrafts.com" class="text-indigo-600 font-bold hover:underline">contact@kalpkrafts.com</a><br>
+                    KalpKrafts Technologies Pvt. Ltd., Bengaluru, Karnataka, India.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+        &copy; 2026 KalpKrafts Technologies Pvt. Ltd. &bull; <a href="{{ url_for('landing.home') }}" class="hover:text-slate-900 font-semibold">Home</a> &bull; <a href="{{ url_for('landing.terms') }}" class="hover:text-slate-900 font-semibold">Terms of Service</a>
+    </footer>
+</body>
+</html>

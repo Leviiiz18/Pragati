@@ -1,0 +1,51 @@
+name: Pragati CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install lean web dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify Alembic migrations from scratch
+        env:
+          DATABASE_URL: sqlite:///ci_migration_check.db
+          AUTO_CREATE_TABLES: 'false'
+          AUTO_SEED: 'false'
+        run: |
+          flask --app wsgi:app db upgrade
+          rm -f instance/ci_migration_check.db ci_migration_check.db
+
+      - name: Run automated security, infra, academic, bulk, perf, and QA tests
+        run: |
+          python -m unittest tests/test_security_p0.py tests/test_phase2_infra.py tests/test_phase3_academic.py tests/test_bulk_enrollment.py tests/test_phase4_perf.py tests/test_phase5_qa.py -v
+
+      - name: Set up Node.js 20 & verify Tailwind CSS build
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Build minified Tailwind CSS
+        run: |
+          npm ci
+          npm run build:css
+          test -s static/css/tailwind.min.css

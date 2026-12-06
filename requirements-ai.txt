@@ -1,0 +1,8 @@
+# Optional Local ML / Embedding Worker Requirements
+# Only install on dedicated background AI indexing workers (not needed on web dynos when using GEMINI_API_KEY)
+--extra-index-url https://download.pytorch.org/whl/cpu
+sentence-transformers==2.7.0
+transformers==4.41.2
+huggingface_hub==0.23.0
+numpy==1.26.2
+torch==2.2.2+cpu

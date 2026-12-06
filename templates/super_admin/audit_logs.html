@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Institutional Audit Trail — Pragati by KalpKrafts{% endblock %}
+
+{% block content %}
+<div class="w-full space-y-6 pb-12 antialiased">
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200/80">
+        <div>
+            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-1" aria-label="Breadcrumb">
+                <a href="{{ url_for('super_admin.dashboard') }}" class="hover:text-indigo-600 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-compass text-[11px]"></i>
+                    <span>Dashboard</span>
+                </a>
+                <i class="fa-solid fa-chevron-right text-[8px] text-slate-300"></i>
+                <a href="{{ url_for('super_admin.compliance') }}" class="hover:text-indigo-600 transition">Compliance</a>
+                <i class="fa-solid fa-chevron-right text-[8px] text-slate-300"></i>
+                <span class="text-slate-800 font-bold">Audit Trail</span>
+            </nav>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Immutable Governance Audit Trail
+            </h1>
+            <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">
+                Read-only chronological record of student enrollments, bulk rollovers, staff edits, attendance submissions, and compliance exports.
+            </p>
+        </div>
+
+        <a href="{{ url_for('super_admin.export_audit_logs') }}"
+           class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-2 transition shadow-sm whitespace-nowrap">
+            <i class="fa-solid fa-file-excel text-xs"></i>
+            <span>Export Audit Log (.xlsx)</span>
+        </a>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+        <form method="GET" action="{{ url_for('super_admin.audit_logs') }}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <a href="{{ url_for('super_admin.audit_logs', entity='all', q=search_query) }}"
+                   class="px-3 py-1.5 rounded-lg font-bold {% if entity_filter == 'all' %}bg-indigo-600 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %} transition">
+                    All Events
+                </a>
+                {% for et in entity_types %}
+                <a href="{{ url_for('super_admin.audit_logs', entity=et, q=search_query) }}"
+                   class="px-3 py-1.5 rounded-lg font-bold capitalize {% if entity_filter == et %}bg-indigo-600 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %} transition">
+                    {{ et }}
+                </a>
+                {% endfor %}
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input type="hidden" name="entity" value="{{ entity_filter }}">
+                <input type="text" name="q" value="{{ search_query }}" placeholder="Search actor, action, or summary..."
+                       class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs w-56 focus:outline-none focus:border-indigo-500">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs cursor-pointer">
+                    Filter
+                </button>
+            </div>
+        </form>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs min-w-[820px]">
+                <thead class="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                    <tr>
+                        <th class="py-3 px-3.5">Timestamp (UTC)</th>
+                        <th class="py-3 px-3.5">Actor</th>
+                        <th class="py-3 px-3.5">Action</th>
+                        <th class="py-3 px-3.5">Summary</th>
+                        <th class="py-3 px-3.5">IP</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for lg in logs %}
+                    <tr class="hover:bg-slate-50/70">
+                        <td class="py-3 px-3.5 font-mono text-[11px] text-slate-500 whitespace-nowrap">
+                            {{ lg.created_at.strftime('%Y-%m-%d %H:%M:%S') if lg.created_at else '—' }}
+                        </td>
+                        <td class="py-3 px-3.5">
+                            <div class="font-bold text-slate-900">{{ lg.actor_name }}</div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">{{ lg.actor_role }}</span>
+                        </td>
+                        <td class="py-3 px-3.5">
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono font-bold text-[10px] text-slate-700">{{ lg.action }}</span>
+                        </td>
+                        <td class="py-3 px-3.5 text-slate-700 font-medium">
+                            {{ lg.summary }}
+                            {% if lg.entity_id %}
+                            <span class="ml-1 font-mono text-[10px] text-slate-400">[{{ lg.entity_id }}]</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-3 px-3.5 font-mono text-[11px] text-slate-400">
+                            {{ lg.ip_address or '—' }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="py-10 text-center text-slate-400">No audit events recorded yet matching your filter.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

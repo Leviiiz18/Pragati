@@ -1,0 +1,223 @@
+{# Shared Top-Right Floating Toast Notifications (Auto-dismiss, Pause-on-Hover, Progress Bar) #}
+<style>
+    @keyframes pragatiToastIn {
+        0% { opacity: 0; transform: translate3d(28px, -4px, 0) scale(0.96); }
+        100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes pragatiToastOut {
+        0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        100% { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.96); }
+    }
+    @keyframes pragatiToastProgress {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
+    }
+    .pragati-toast {
+        animation: pragatiToastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .pragati-toast.is-leaving {
+        animation: pragatiToastOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+        pointer-events: none;
+    }
+    .pragati-toast-bar {
+        transform-origin: left center;
+        animation-name: pragatiToastProgress;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+    }
+    .pragati-toast:hover .pragati-toast-bar {
+        animation-play-state: paused;
+    }
+</style>
+
+<div id="pragatiToastContainer"
+     aria-live="polite"
+     aria-atomic="false"
+     class="fixed top-4 sm:top-5 left-4 right-4 sm:left-auto sm:right-5 z-[9999] flex flex-col gap-2.5 sm:w-[370px] max-w-full pointer-events-none">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                {% set cat = (category or 'info')|lower %}
+                {% if cat == 'success' %}
+                    {% set icon_cls = 'fa-circle-check' %}
+                    {% set badge_cls = 'bg-emerald-50 text-emerald-600 border-emerald-200/80' %}
+                    {% set kicker_cls = 'text-emerald-700' %}
+                    {% set bar_cls = 'bg-emerald-500' %}
+                    {% set label_txt = 'Success' %}
+                    {% set dur_ms = 4500 %}
+                {% elif cat in ['danger', 'error'] %}
+                    {% set icon_cls = 'fa-circle-exclamation' %}
+                    {% set badge_cls = 'bg-rose-50 text-rose-600 border-rose-200/80' %}
+                    {% set kicker_cls = 'text-rose-700' %}
+                    {% set bar_cls = 'bg-rose-500' %}
+                    {% set label_txt = 'Action Required' %}
+                    {% set dur_ms = 6000 %}
+                {% elif cat == 'warning' %}
+                    {% set icon_cls = 'fa-triangle-exclamation' %}
+                    {% set badge_cls = 'bg-amber-50 text-amber-600 border-amber-200/80' %}
+                    {% set kicker_cls = 'text-amber-700' %}
+                    {% set bar_cls = 'bg-amber-500' %}
+                    {% set label_txt = 'Notice' %}
+                    {% set dur_ms = 5200 %}
+                {% else %}
+                    {% set icon_cls = 'fa-circle-info' %}
+                    {% set badge_cls = 'bg-blue-50 text-blue-600 border-blue-200/80' %}
+                    {% set kicker_cls = 'text-blue-700' %}
+                    {% set bar_cls = 'bg-blue-500' %}
+                    {% set label_txt = 'Notification' %}
+                    {% set dur_ms = 4500 %}
+                {% endif %}
+                <div class="pragati-toast pointer-events-auto relative overflow-hidden rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.18),0_2px_8px_rgba(15,23,42,0.06)]"
+                     role="status"
+                     data-toast-duration="{{ dur_ms }}">
+                    <div class="flex items-start gap-3 px-3.5 py-3.5 pr-2.5">
+                        <div class="w-9 h-9 rounded-xl border flex items-center justify-center flex-shrink-0 mt-0.5 {{ badge_cls }}">
+                            <i class="fa-solid {{ icon_cls }} text-sm"></i>
+                        </div>
+                        <div class="flex-1 min-w-0 pt-0.5">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider {{ kicker_cls }} leading-none mb-1">{{ label_txt }}</div>
+                            <p class="text-[13px] font-semibold text-slate-800 leading-snug break-words">{{ message }}</p>
+                        </div>
+                        <button type="button"
+                                class="pragati-toast-close w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center flex-shrink-0 transition cursor-pointer"
+                                aria-label="Dismiss notification">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="h-[3px] w-full bg-slate-100/90">
+                        <div class="pragati-toast-bar h-full w-full {{ bar_cls }}" style="animation-duration: {{ dur_ms }}ms;"></div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<script>
+(function () {
+    if (window.__pragatiToastInitialized) return;
+    window.__pragatiToastInitialized = true;
+
+    const STYLES = {
+        success: {
+            icon: 'fa-circle-check',
+            badge: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+            kicker: 'text-emerald-700',
+            bar: 'bg-emerald-500',
+            label: 'Success',
+            duration: 4500
+        },
+        danger: {
+            icon: 'fa-circle-exclamation',
+            badge: 'bg-rose-50 text-rose-600 border-rose-200/80',
+            kicker: 'text-rose-700',
+            bar: 'bg-rose-500',
+            label: 'Action Required',
+            duration: 6000
+        },
+        warning: {
+            icon: 'fa-triangle-exclamation',
+            badge: 'bg-amber-50 text-amber-600 border-amber-200/80',
+            kicker: 'text-amber-700',
+            bar: 'bg-amber-500',
+            label: 'Notice',
+            duration: 5200
+        },
+        info: {
+            icon: 'fa-circle-info',
+            badge: 'bg-blue-50 text-blue-600 border-blue-200/80',
+            kicker: 'text-blue-700',
+            bar: 'bg-blue-500',
+            label: 'Notification',
+            duration: 4500
+        }
+    };
+
+    function dismissToast(el) {
+        if (!el || el.dataset.dismissed === '1') return;
+        el.dataset.dismissed = '1';
+        if (el._toastTimer) clearTimeout(el._toastTimer);
+        el.classList.add('is-leaving');
+        setTimeout(() => el.remove(), 230);
+    }
+
+    function wireToast(el) {
+        if (!el || el.dataset.wired === '1') return;
+        el.dataset.wired = '1';
+
+        const duration = parseInt(el.dataset.toastDuration || '4500', 10);
+        let remaining = duration;
+        let startedAt = Date.now();
+
+        function startTimer() {
+            startedAt = Date.now();
+            el._toastTimer = setTimeout(() => dismissToast(el), remaining);
+        }
+
+        el.addEventListener('mouseenter', () => {
+            if (el._toastTimer) {
+                clearTimeout(el._toastTimer);
+                el._toastTimer = null;
+                remaining = Math.max(250, remaining - (Date.now() - startedAt));
+            }
+        });
+
+        el.addEventListener('mouseleave', () => {
+            if (el.dataset.dismissed !== '1' && !el._toastTimer) {
+                startTimer();
+            }
+        });
+
+        const closeBtn = el.querySelector('.pragati-toast-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => dismissToast(el));
+        }
+
+        startTimer();
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
+
+    // Wire server-rendered flash toasts
+    document.querySelectorAll('#pragatiToastContainer .pragati-toast').forEach(wireToast);
+
+    // Public helper for client-side notifications anywhere in Pragati
+    window.showPragatiToast = function (message, category = 'info', durationMs = null) {
+        const container = document.getElementById('pragatiToastContainer');
+        if (!container) return;
+        const norm = (category === 'error') ? 'danger' : (STYLES[category] ? category : 'info');
+        const cfg = STYLES[norm];
+        const dur = durationMs || cfg.duration;
+
+        const el = document.createElement('div');
+        el.className = 'pragati-toast pointer-events-auto relative overflow-hidden rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.18),0_2px_8px_rgba(15,23,42,0.06)]';
+        el.setAttribute('role', 'status');
+        el.dataset.toastDuration = String(dur);
+        el.innerHTML = `
+            <div class="flex items-start gap-3 px-3.5 py-3.5 pr-2.5">
+                <div class="w-9 h-9 rounded-xl border flex items-center justify-center flex-shrink-0 mt-0.5 ${cfg.badge}">
+                    <i class="fa-solid ${cfg.icon} text-sm"></i>
+                </div>
+                <div class="flex-1 min-w-0 pt-0.5">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider ${cfg.kicker} leading-none mb-1">${cfg.label}</div>
+                    <p class="text-[13px] font-semibold text-slate-800 leading-snug break-words">${escapeHtml(message)}</p>
+                </div>
+                <button type="button"
+                        class="pragati-toast-close w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center flex-shrink-0 transition cursor-pointer"
+                        aria-label="Dismiss notification">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div class="h-[3px] w-full bg-slate-100/90">
+                <div class="pragati-toast-bar h-full w-full ${cfg.bar}" style="animation-duration: ${dur}ms;"></div>
+            </div>
+        `;
+        container.appendChild(el);
+        wireToast(el);
+    };
+})();
+</script>

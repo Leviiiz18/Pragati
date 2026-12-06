@@ -38,7 +38,7 @@ def check_hod():
 
 @hod_bp.route('/profile', methods=['GET', 'POST'])
 def profile():
-    inst = Institution.query.first() or Institution(name="Nitte University", code="NU", address="Mangaluru, Karnataka, India")
+    inst = Institution.query.first() or Institution(name="Pragati Institution", code="PRG", domain="pragati.edu", address="")
     dept = Department.query.filter_by(name=current_user.department).first() if current_user.department else None
     
     if request.method == 'POST':

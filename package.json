@@ -1,0 +1,12 @@
+{
+  "name": "pragati-ui",
+  "private": true,
+  "description": "Compiled Tailwind CSS build toolchain for Pragati by KalpKrafts",
+  "scripts": {
+    "build:css": "tailwindcss -i ./static/css/tailwind.input.css -o ./static/css/tailwind.min.css --minify",
+    "watch:css": "tailwindcss -i ./static/css/tailwind.input.css -o ./static/css/tailwind.min.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

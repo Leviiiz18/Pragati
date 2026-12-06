@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Student Registry & Academic Governance — Pragati by Kalpkrats{% endblock %}
+{% block title %}Student Registry & Academic Governance — Pragati by KalpKrafts{% endblock %}
 
 {% block content %}
 <div class="w-full space-y-6 pb-12 antialiased">
@@ -26,7 +26,17 @@
             </p>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" data-modal-target="bulkPromoteModal"
+                    class="px-4 py-2.5 rounded-xl bg-white hover:bg-purple-50 text-purple-700 border border-purple-200 hover:border-purple-300 font-bold text-xs flex items-center gap-2 transition shadow-2xs cursor-pointer whitespace-nowrap">
+                <i class="fa-solid fa-graduation-cap text-xs"></i>
+                <span>Semester Rollover</span>
+            </button>
+            <button type="button" data-modal-target="bulkStudentModal"
+                    class="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 hover:border-emerald-300 font-bold text-xs flex items-center gap-2 transition shadow-2xs cursor-pointer whitespace-nowrap">
+                <i class="fa-solid fa-file-excel text-xs"></i>
+                <span>Bulk Enrol (Excel)</span>
+            </button>
             <button type="button" data-modal-target="addStudentModal"
                     class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-2 transition shadow-sm cursor-pointer whitespace-nowrap">
                 <i class="fa-solid fa-user-plus text-xs"></i>
@@ -109,12 +119,13 @@
          ===================================================================== -->
     <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-5 space-y-4">
         
-        <!-- Search & Filter Controls -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-            <!-- Live Search -->
-            <div class="relative w-full lg:w-72">
+        <!-- Search & Filter Controls (Server-Side Paginated) -->
+        <form id="studentFilterForm" method="GET" action="{{ url_for('super_admin.students') }}" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100 no-loader">
+            <input type="hidden" name="sem" id="studentSemHidden" value="{{ sem_filter or 'all' }}">
+            <!-- Search -->
+            <div class="relative w-full lg:w-72 flex items-center gap-1.5">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" id="studentSearchInput" placeholder="Search by name, ID, or email..."
+                <input type="text" id="studentSearchInput" name="q" value="{{ q_text or '' }}" placeholder="Search by name, ID, or email..."
                        class="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500 bg-slate-50 placeholder:text-slate-400">
             </div>
 
@@ -123,11 +134,11 @@
                 <!-- Department Filter -->
                 <div class="flex items-center gap-1.5">
                     <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Dept:</label>
-                    <select id="deptFilter"
+                    <select id="deptFilter" name="dept" onchange="this.form.submit()"
                             class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:border-indigo-400">
-                        <option value="all">All Departments</option>
+                        <option value="all" {% if dept_filter == 'all' %}selected{% endif %}>All Departments</option>
                         {% for d in departments %}
-                        <option value="{{ d.name }}">{{ d.name }}</option>
+                        <option value="{{ d.name }}" {% if dept_filter == d.name %}selected{% endif %}>{{ d.name }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -135,11 +146,11 @@
                 <!-- Program Filter -->
                 <div class="flex items-center gap-1.5">
                     <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Program:</label>
-                    <select id="courseFilter"
+                    <select id="courseFilter" name="course" onchange="this.form.submit()"
                             class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:border-indigo-400">
-                        <option value="all">All Programs</option>
+                        <option value="all" {% if course_filter == 'all' %}selected{% endif %}>All Programs</option>
                         {% for c in courses %}
-                        <option value="{{ c.code }}">{{ c.code }} - {{ c.name }}</option>
+                        <option value="{{ c.code }}" {% if course_filter|upper == c.code|upper %}selected{% endif %}>{{ c.code }} - {{ c.name }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -147,29 +158,38 @@
                 <!-- Status Filter -->
                 <div class="flex items-center gap-1.5">
                     <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Status:</label>
-                    <select id="statusFilter"
+                    <select id="statusFilter" name="status" onchange="this.form.submit()"
                             class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:border-indigo-400">
-                        <option value="all">All Status</option>
-                        <option value="active">Active Only</option>
-                        <option value="suspended">Suspended Only</option>
+                        <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Status</option>
+                        <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active Only</option>
+                        <option value="suspended" {% if status_filter == 'suspended' %}selected{% endif %}>Suspended Only</option>
+                        <option value="graduated" {% if status_filter == 'graduated' %}selected{% endif %}>Graduated Alumni</option>
                     </select>
                 </div>
+
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs cursor-pointer transition">
+                    Apply
+                </button>
+                {% if q_text or dept_filter != 'all' or course_filter != 'all' or status_filter != 'all' or sem_filter != 'all' %}
+                <a href="{{ url_for('super_admin.students') }}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs transition">
+                    Reset
+                </a>
+                {% endif %}
             </div>
-        </div>
+        </form>
 
         <!-- Semester Tabs -->
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1">
             <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1 flex-shrink-0">Semester:</span>
-            <button type="button" data-sem-filter="all" id="studentSemTab-all"
-                    class="student-sem-tab px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-2xs transition whitespace-nowrap cursor-pointer">
-                All ({{ students|length }})
-            </button>
+            <a href="{{ url_for('super_admin.students', q=q_text, dept=dept_filter, course=course_filter, status=status_filter, sem='all') }}"
+               class="px-3 py-1 rounded-lg text-xs font-semibold {% if sem_filter == 'all' %}bg-indigo-600 text-white shadow-2xs{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %} transition whitespace-nowrap">
+                All ({{ total_students }})
+            </a>
             {% for sem_num in range(1, 9) %}
-            {% set sem_count = students|selectattr('semester', 'equalto', sem_num)|list|length %}
-            <button type="button" data-sem-filter="{{ sem_num }}" id="studentSemTab-{{ sem_num }}"
-                    class="student-sem-tab px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition whitespace-nowrap cursor-pointer">
-                Sem {{ sem_num }} ({{ sem_count }})
-            </button>
+            <a href="{{ url_for('super_admin.students', q=q_text, dept=dept_filter, course=course_filter, status=status_filter, sem=sem_num) }}"
+               class="px-3 py-1 rounded-lg text-xs font-semibold {% if sem_filter == sem_num|string %}bg-indigo-600 text-white shadow-2xs{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %} transition whitespace-nowrap">
+                Sem {{ sem_num }} ({{ sem_counts.get(sem_num, 0) }})
+            </a>
             {% endfor %}
         </div>
 
@@ -254,6 +274,10 @@
                             <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">
                                 Suspended
                             </span>
+                            {% elif s.status == 'graduated' %}
+                            <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
+                                Graduated
+                            </span>
                             {% else %}
                             <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
                                 Active
@@ -325,9 +349,38 @@
             </table>
         </div>
 
-        <div class="text-xs text-slate-400 pt-2 flex items-center justify-between">
-            <span>Showing all <strong class="text-slate-700">{{ students|length }}</strong> enrolled students</span>
-            <span>Pragati Institutional Registry</span>
+        <div class="text-xs text-slate-500 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span>
+                {% if pagination.total > 0 %}
+                    Showing <strong class="text-slate-800">{{ ((pagination.page - 1) * pagination.per_page) + 1 }}&ndash;{{ ((pagination.page - 1) * pagination.per_page) + students|length }}</strong>
+                    of <strong class="text-slate-800">{{ pagination.total }}</strong> matching student(s)
+                {% else %}
+                    Showing <strong class="text-slate-800">0</strong> students
+                {% endif %}
+            </span>
+
+            {% if pagination.pages > 1 %}
+            <div class="flex items-center gap-1.5">
+                {% if pagination.has_prev %}
+                <a href="{{ url_for('super_admin.students', page=pagination.prev_num, q=q_text, dept=dept_filter, course=course_filter, status=status_filter, sem=sem_filter) }}"
+                   class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">&larr; Prev</a>
+                {% endif %}
+                {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                    {% if p %}
+                        <a href="{{ url_for('super_admin.students', page=p, q=q_text, dept=dept_filter, course=course_filter, status=status_filter, sem=sem_filter) }}"
+                           class="px-2.5 py-1.5 rounded-lg font-bold transition {% if p == pagination.page %}bg-indigo-600 text-white{% else %}bg-slate-100 hover:bg-slate-200 text-slate-700{% endif %}">{{ p }}</a>
+                    {% else %}
+                        <span class="px-1 text-slate-400">&hellip;</span>
+                    {% endif %}
+                {% endfor %}
+                {% if pagination.has_next %}
+                <a href="{{ url_for('super_admin.students', page=pagination.next_num, q=q_text, dept=dept_filter, course=course_filter, status=status_filter, sem=sem_filter) }}"
+                   class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">Next &rarr;</a>
+                {% endif %}
+            </div>
+            {% else %}
+            <span class="text-slate-400">Pragati Institutional Registry</span>
+            {% endif %}
         </div>
     </div>
 </div>
@@ -530,6 +583,251 @@
 </div>
 
 <!-- =====================================================================
+     MODAL 3: BULK ENROL STUDENTS VIA EXCEL
+     ===================================================================== -->
+<div id="bulkStudentModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 space-y-5 max-h-[92vh] overflow-y-auto">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-file-excel"></i>
+                </span>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Bulk Enrol Students via Excel</h3>
+                    <p class="text-xs text-slate-500">Download the pre-formatted sheet tailored to your departments &amp; programs, then upload.</p>
+                </div>
+            </div>
+            <button type="button" id="bulkStudentCloseX" data-modal-close="bulkStudentModal" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+
+        <!-- Step 1: Download Pre-Formatted Template -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-black flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-900">Download Institution Excel Template</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Includes built-in dropdowns for valid departments, course codes, semesters, and an Instructions sheet.</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('super_admin.download_student_template') }}"
+                   class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-2xs whitespace-nowrap flex-shrink-0">
+                    <i class="fa-solid fa-download text-[11px]"></i>
+                    <span>Download .xlsx Template</span>
+                </a>
+            </div>
+
+            <!-- Required & Optional Column Pills -->
+            <div class="pt-2 border-t border-slate-200/80 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 mr-1">Required:</span>
+                    {% for col in student_bulk_columns if col.required %}
+                    <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">{{ col.header }}</span>
+                    {% endfor %}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Optional:</span>
+                    {% for col in student_bulk_columns if not col.required %}
+                    <span class="px-2 py-0.5 rounded-md bg-white text-slate-600 border border-slate-200 text-[10px] font-medium">{{ col.header }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Upload Filled Excel Form -->
+        <form id="bulkStudentForm" action="{{ url_for('super_admin.bulk_upload_students') }}" method="POST" enctype="multipart/form-data" class="space-y-4 text-xs no-loader">
+            <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-black flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                <div>
+                    <h4 class="text-xs font-bold text-slate-900">Upload Completed Spreadsheet</h4>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Supports <strong class="font-mono">.xlsx</strong> and <strong class="font-mono">.csv</strong>. Registration IDs &amp; institutional emails are auto-generated when blank.</p>
+                </div>
+            </div>
+
+            <label id="bulkStudentDropzone" for="bulkStudentFileInput"
+                   class="flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/50 hover:bg-indigo-50/30 transition cursor-pointer text-center">
+                <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-indigo-600 flex items-center justify-center shadow-2xs">
+                    <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+                </div>
+                <div id="bulkStudentFileLabel" class="space-y-0.5">
+                    <div class="font-bold text-slate-800 text-xs">Click to select file or drag &amp; drop here</div>
+                    <div class="text-[11px] text-slate-400">Excel (.xlsx) or CSV (.csv) up to 16 MB</div>
+                </div>
+                <input type="file" id="bulkStudentFileInput" name="excel_file" accept=".xlsx,.csv" class="hidden" required>
+            </label>
+
+            <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-100 flex items-center gap-2 text-indigo-900 font-medium text-[11px]">
+                <i class="fa-solid fa-circle-info text-indigo-600 flex-shrink-0"></i>
+                <span>Initial password defaults to <strong class="font-mono">password123</strong>. Duplicate emails or invalid departments are automatically flagged without affecting valid rows.</span>
+            </div>
+
+            <!-- Inline Error Alert -->
+            <div id="bulkStudentAlert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold text-xs flex items-start gap-2">
+                <i class="fa-solid fa-triangle-exclamation mt-0.5 flex-shrink-0"></i>
+                <span id="bulkStudentAlertText"></span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="bulkStudentFormActions" class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" data-modal-close="bulkStudentModal" class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100 transition cursor-pointer">Cancel</button>
+                <button type="submit" id="bulkStudentSubmitBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-xs transition cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-upload text-xs"></i>
+                    <span>Upload &amp; Enrol Students</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- Step 3: Live Import Results Panel -->
+        <div id="bulkStudentResults" class="hidden space-y-4 border-t border-slate-200 pt-4">
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Rows Read</div>
+                    <div id="bulkStudentTotalCount" class="text-xl font-black text-slate-900 font-mono mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Enrolled</div>
+                    <div id="bulkStudentEnrolledCount" class="text-xl font-black text-emerald-700 font-mono mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Skipped</div>
+                    <div id="bulkStudentSkippedCount" class="text-xl font-black text-rose-700 font-mono mt-0.5">0</div>
+                </div>
+            </div>
+
+            <div id="bulkStudentEnrolledSection" class="hidden space-y-2">
+                <div class="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                    <span>Newly Enrolled Students</span>
+                </div>
+                <div class="max-h-44 overflow-y-auto border border-emerald-200 rounded-xl">
+                    <table class="w-full text-left text-[11px]">
+                        <thead class="bg-emerald-50 text-emerald-800 font-bold uppercase text-[10px] sticky top-0">
+                            <tr>
+                                <th class="py-2 px-3">Row</th>
+                                <th class="py-2 px-3">Reg ID</th>
+                                <th class="py-2 px-3">Name</th>
+                                <th class="py-2 px-3">Program</th>
+                                <th class="py-2 px-3">Email</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bulkStudentEnrolledBody" class="divide-y divide-emerald-100 bg-white"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="bulkStudentErrorSection" class="hidden space-y-2">
+                <div class="text-xs font-bold text-rose-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-exclamation text-rose-600"></i>
+                    <span>Skipped Rows (Fix &amp; Re-upload)</span>
+                </div>
+                <div class="max-h-44 overflow-y-auto border border-rose-200 rounded-xl">
+                    <table class="w-full text-left text-[11px]">
+                        <thead class="bg-rose-50 text-rose-800 font-bold uppercase text-[10px] sticky top-0">
+                            <tr>
+                                <th class="py-2 px-3 w-16">Row #</th>
+                                <th class="py-2 px-3 w-36">Record</th>
+                                <th class="py-2 px-3">Validation Error</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bulkStudentErrorBody" class="divide-y divide-rose-100 bg-white"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" id="bulkStudentResetBtn" class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100 transition cursor-pointer text-xs">
+                    Upload Another Sheet
+                </button>
+                <button type="button" onclick="window.location.reload()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs transition cursor-pointer text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right text-[11px]"></i>
+                    <span>Done &amp; Refresh Registry</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================================================
+     MODAL 4: BULK SEMESTER PROMOTION & GRADUATION ROLLOVER
+     ===================================================================== -->
+<div id="bulkPromoteModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </span>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Bulk Semester Rollover &amp; Graduation</h3>
+                    <p class="text-xs text-slate-500">Promote an entire batch to the next semester or archive final-year students as Alumni.</p>
+                </div>
+            </div>
+            <button type="button" data-modal-close="bulkPromoteModal" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+
+        <form action="{{ url_for('super_admin.students') }}" method="POST" class="space-y-3.5 text-xs no-loader" onsubmit="return confirm('Execute this bulk semester rollover? This action is recorded in the institutional audit log.');">
+            <input type="hidden" name="action" value="bulk_promote">
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Target Current Semester</label>
+                    <select name="from_semester" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:border-purple-500">
+                        {% for s_num in range(1, 9) %}
+                        <option value="{{ s_num }}">Semester {{ s_num }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Rollover Action</label>
+                    <select name="rollover_mode" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:border-purple-500">
+                        <option value="promote">Promote to Next Semester (+1)</option>
+                        <option value="graduate">Graduate &amp; Archive as Alumni</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Department Scope</label>
+                    <select name="department" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:border-purple-500">
+                        <option value="all">All Departments</option>
+                        {% for d in departments %}
+                        <option value="{{ d.name }}">{{ d.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Program Scope</label>
+                    <select name="course_code" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-none focus:border-purple-500">
+                        <option value="all">All Programs</option>
+                        {% for c in courses %}
+                        <option value="{{ c.code }}">{{ c.code }} - {{ c.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-purple-50 border border-purple-100 text-[11px] text-purple-900 font-medium">
+                <i class="fa-solid fa-circle-info text-purple-600 mr-1"></i>
+                Only <strong>Active</strong> students are affected (suspended records are skipped automatically). Promoted students are auto-enrolled in their next semester's subjects.
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" data-modal-close="bulkPromoteModal" class="px-4 py-2 rounded-xl text-slate-600 font-semibold hover:bg-slate-100 transition cursor-pointer">Cancel</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-xs transition cursor-pointer">
+                    Run Bulk Rollover
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =====================================================================
      INTERACTIVE JAVASCRIPT ENGINE
      ===================================================================== -->
 <script>
@@ -623,5 +921,152 @@
     document.getElementById('deptFilter')?.addEventListener('change', applyStudentFilters);
     document.getElementById('courseFilter')?.addEventListener('change', applyStudentFilters);
     document.getElementById('statusFilter')?.addEventListener('change', applyStudentFilters);
+
+    // -----------------------------------------------------------------
+    // 4. Bulk Student Excel Upload Engine
+    // -----------------------------------------------------------------
+    (function initBulkStudentUpload() {
+        const form = document.getElementById('bulkStudentForm');
+        const fileInput = document.getElementById('bulkStudentFileInput');
+        const dropzone = document.getElementById('bulkStudentDropzone');
+        const fileLabel = document.getElementById('bulkStudentFileLabel');
+        const submitBtn = document.getElementById('bulkStudentSubmitBtn');
+        const formActions = document.getElementById('bulkStudentFormActions');
+        const alertBox = document.getElementById('bulkStudentAlert');
+        const alertText = document.getElementById('bulkStudentAlertText');
+        const resultsBox = document.getElementById('bulkStudentResults');
+        const resetBtn = document.getElementById('bulkStudentResetBtn');
+        const closeX = document.getElementById('bulkStudentCloseX');
+        let enrolledThisSession = 0;
+
+        if (!form || !fileInput) return;
+
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function updateFileLabel(file) {
+            if (!file) {
+                fileLabel.innerHTML = '<div class="font-bold text-slate-800 text-xs">Click to select file or drag &amp; drop here</div><div class="text-[11px] text-slate-400">Excel (.xlsx) or CSV (.csv) up to 16 MB</div>';
+                return;
+            }
+            const kb = Math.max(1, Math.round(file.size / 1024));
+            fileLabel.innerHTML = `<div class="font-bold text-emerald-700 text-xs">${escapeHtml(file.name)}</div><div class="text-[11px] text-slate-500">${kb} KB &bull; Ready to upload</div>`;
+            alertBox.classList.add('hidden');
+        }
+
+        fileInput.addEventListener('change', () => updateFileLabel(fileInput.files[0]));
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropzone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropzone.classList.add('border-indigo-500', 'bg-indigo-50/50');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropzone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropzone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+            });
+        });
+        dropzone.addEventListener('drop', e => {
+            const files = e.dataTransfer?.files;
+            if (files && files.length) {
+                fileInput.files = files;
+                updateFileLabel(files[0]);
+            }
+        });
+
+        function resetView() {
+            form.reset();
+            updateFileLabel(null);
+            alertBox.classList.add('hidden');
+            resultsBox.classList.add('hidden');
+            formActions.classList.remove('hidden');
+        }
+
+        resetBtn?.addEventListener('click', resetView);
+        closeX?.addEventListener('click', () => {
+            if (enrolledThisSession > 0) window.location.reload();
+        });
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!fileInput.files || !fileInput.files.length) {
+                alertText.textContent = 'Please select an Excel (.xlsx) or CSV (.csv) file first.';
+                alertBox.classList.remove('hidden');
+                return;
+            }
+
+            alertBox.classList.add('hidden');
+            submitBtn.disabled = true;
+            const origHtml = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i><span>Processing Sheet...</span>';
+
+            try {
+                const fd = new FormData(form);
+                const resp = await fetch(form.action, {
+                    method: 'POST',
+                    body: fd,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+                });
+                const data = await resp.json();
+
+                if (!resp.ok || !data.ok) {
+                    alertText.textContent = data.error || 'Failed to process spreadsheet.';
+                    alertBox.classList.remove('hidden');
+                    return;
+                }
+
+                enrolledThisSession += (data.enrolled_count || 0);
+                document.getElementById('bulkStudentTotalCount').textContent = data.total_rows ?? 0;
+                document.getElementById('bulkStudentEnrolledCount').textContent = data.enrolled_count ?? 0;
+                document.getElementById('bulkStudentSkippedCount').textContent = data.skipped_count ?? 0;
+
+                const enrolledSec = document.getElementById('bulkStudentEnrolledSection');
+                const enrolledBody = document.getElementById('bulkStudentEnrolledBody');
+                if (data.enrolled && data.enrolled.length) {
+                    enrolledBody.innerHTML = data.enrolled.map(item => `
+                        <tr>
+                            <td class="py-1.5 px-3 font-mono text-slate-400">${escapeHtml(item.row)}</td>
+                            <td class="py-1.5 px-3 font-mono font-bold text-emerald-700">${escapeHtml(item.id)}</td>
+                            <td class="py-1.5 px-3 font-bold text-slate-900">${escapeHtml(item.name)}</td>
+                            <td class="py-1.5 px-3 text-slate-600">${escapeHtml(item.meta)}</td>
+                            <td class="py-1.5 px-3 font-mono text-slate-500">${escapeHtml(item.email)}</td>
+                        </tr>
+                    `).join('');
+                    enrolledSec.classList.remove('hidden');
+                } else {
+                    enrolledSec.classList.add('hidden');
+                }
+
+                const errorSec = document.getElementById('bulkStudentErrorSection');
+                const errorBody = document.getElementById('bulkStudentErrorBody');
+                if (data.errors && data.errors.length) {
+                    errorBody.innerHTML = data.errors.map(err => `
+                        <tr>
+                            <td class="py-1.5 px-3 font-mono font-bold text-rose-700">Row ${escapeHtml(err.row)}</td>
+                            <td class="py-1.5 px-3 font-semibold text-slate-800">${escapeHtml(err.name)}</td>
+                            <td class="py-1.5 px-3 text-rose-700">${escapeHtml(err.reason)}</td>
+                        </tr>
+                    `).join('');
+                    errorSec.classList.remove('hidden');
+                } else {
+                    errorSec.classList.add('hidden');
+                }
+
+                formActions.classList.add('hidden');
+                resultsBox.classList.remove('hidden');
+            } catch (err) {
+                alertText.textContent = 'Network or server error while uploading file. Please try again.';
+                alertBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = origHtml;
+            }
+        });
+    })();
 </script>
 {% endblock %}

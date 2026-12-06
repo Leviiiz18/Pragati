@@ -8,6 +8,7 @@ import os
 import random
 from datetime import datetime, date
 from werkzeug.utils import secure_filename
+from services.upload_security import validate_and_save_upload
 
 STUDENT_QUOTES = [
     "Discipline today builds the results you want tomorrow.",
@@ -38,7 +39,7 @@ def check_student():
 
 @student_bp.route('/profile', methods=['GET', 'POST'])
 def profile():
-    inst = Institution.query.first() or Institution(name="Nitte University", code="NU", address="Mangaluru, Karnataka, India")
+    inst = Institution.query.first() or Institution(name="Pragati Institution", code="PRG", domain="pragati.edu", address="")
     course_info = Course.query.filter_by(code=current_user.course_code or 'UCA').first()
     mentor = User.query.get(current_user.mentor_id) if current_user.mentor_id else None
     
@@ -238,12 +239,11 @@ def module_detail(module_id):
             file_path = None
             uploaded_file = request.files.get('file')
             if uploaded_file and uploaded_file.filename != '':
-                filename = secure_filename(uploaded_file.filename)
-                upload_folder = os.path.join(current_app.root_path, 'static', 'uploads', 'submissions')
-                os.makedirs(upload_folder, exist_ok=True)
-                full_path = os.path.join(upload_folder, filename)
-                uploaded_file.save(full_path)
-                file_path = f"/static/uploads/submissions/{filename}"
+                try:
+                    _, file_path, _ = validate_and_save_upload(uploaded_file, category='submissions')
+                except ValueError as err:
+                    flash(str(err), 'danger')
+                    return redirect(url_for('student.module_detail', module_id=mod.id))
 
             existing_sub = AssignmentSubmission.query.filter_by(assignment_id=assignment_id, student_id=current_user.id).first()
             if existing_sub:
@@ -283,15 +283,14 @@ def notes():
             # 1. File Upload (Image / PDF / File)
             uploaded_file = request.files.get('file')
             if uploaded_file and uploaded_file.filename != '':
-                filename = secure_filename(uploaded_file.filename)
-                upload_folder = os.path.join(current_app.root_path, 'static', 'uploads', 'student_notes')
-                os.makedirs(upload_folder, exist_ok=True)
-                file_path = os.path.join(upload_folder, filename)
-                uploaded_file.save(file_path)
-                attachment_path = f"/static/uploads/student_notes/{filename}"
-                if filename.lower().endswith(('.png', '.jpg', '.jpeg', '.webp', '.gif')):
+                try:
+                    _, attachment_path, ext = validate_and_save_upload(uploaded_file, category='student_notes')
+                except ValueError as err:
+                    flash(str(err), 'danger')
+                    return redirect(url_for('student.notes'))
+                if ext in ('png', 'jpg', 'jpeg', 'webp', 'gif'):
                     attachment_type = 'Image'
-                elif filename.lower().endswith('.pdf'):
+                elif ext == 'pdf':
                     attachment_type = 'PDF'
                 else:
                     attachment_type = 'Document'
@@ -555,11 +554,17 @@ def raise_attendance_concern():
     uploaded_file = request.files.get('supporting_doc')
     doc_path = None
     if uploaded_file and uploaded_file.filename != '':
-        filename = secure_filename(f"concern_{current_user.id}_{record.id}_{uploaded_file.filename}")
-        upload_folder = os.path.join(current_app.root_path, 'static', 'uploads', 'attendance_concerns')
-        os.makedirs(upload_folder, exist_ok=True)
-        uploaded_file.save(os.path.join(upload_folder, filename))
-        doc_path = f"/static/uploads/attendance_concerns/{filename}"
+        try:
+            _, doc_path, _ = validate_and_save_upload(
+                uploaded_file,
+                category='attendance_concerns',
+                allowed_exts={'pdf', 'png', 'jpg', 'jpeg', 'webp', 'doc', 'docx'},
+            )
+        except ValueError as err:
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json:
+                return jsonify({'status': 'error', 'message': str(err)}), 400
+            flash(str(err), 'danger')
+            return redirect(url_for('student.attendance'))
 
     record.concern_status = 'Pending'
     record.concern_reason = reason

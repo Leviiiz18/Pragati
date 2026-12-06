@@ -6,6 +6,9 @@ from services.ai_engine import AIEngine
 from datetime import datetime, date, timedelta
 import os
 from werkzeug.utils import secure_filename
+from services.upload_security import validate_and_save_upload
+from services.storage import delete_stored_file
+from services.audit import log_audit
 
 faculty_bp = Blueprint('faculty', __name__)
 
@@ -18,7 +21,7 @@ def check_faculty():
 
 @faculty_bp.route('/profile', methods=['GET', 'POST'])
 def profile():
-    inst = Institution.query.first() or Institution(name="Nitte University", code="NU", address="Mangaluru, Karnataka, India")
+    inst = Institution.query.first() or Institution(name="Pragati Institution", code="PRG", domain="pragati.edu", address="")
     subjects = Subject.query.filter_by(faculty_id=current_user.id).all()
     
     if request.method == 'POST':
@@ -193,6 +196,10 @@ def attendance():
                 db.session.add(new_notif)
                 notifications_sent += 1
                 
+        log_audit(
+            'attendance.marked', 'attendance', subject_id,
+            f"Marked attendance for {subject.name if subject else 'Subject'} on {att_date.isoformat()} ({len(enrollments)} student(s))",
+        )
         db.session.commit()
         if notifications_sent > 0:
             flash(f'Attendance recorded. {notifications_sent} real-time low attendance / absence notifications dispatched to student stations.', 'info')
@@ -226,11 +233,11 @@ def module_detail(module_id):
             uploaded_file = request.files.get('file')
             
             if uploaded_file and uploaded_file.filename != '':
-                filename = secure_filename(uploaded_file.filename)
-                upload_folder = os.path.join(current_app.root_path, 'static', 'uploads')
-                os.makedirs(upload_folder, exist_ok=True)
-                file_path = os.path.join(upload_folder, filename)
-                uploaded_file.save(file_path)
+                try:
+                    stored_name, download_url, ext = validate_and_save_upload(uploaded_file, category='course_files')
+                except ValueError as err:
+                    flash(str(err), 'danger')
+                    return redirect(url_for('faculty.module_detail', module_id=mod.id))
                 
                 unit = Unit.query.filter_by(module_id=mod.id).first()
                 if not unit:
@@ -238,15 +245,16 @@ def module_detail(module_id):
                     db.session.add(unit)
                     db.session.commit()
                     
+                orig_label = secure_filename(uploaded_file.filename)
                 new_file = File(
                     unit_id=unit.id,
-                    filename=filename,
-                    filepath=f"/static/uploads/{filename}",
-                    filetype="PDF / Lecture File"
+                    filename=orig_label,
+                    filepath=download_url,
+                    filetype=ext.upper()
                 )
                 db.session.add(new_file)
                 db.session.commit()
-                flash(f'File "{filename}" successfully uploaded to module!', 'success')
+                flash(f'File "{orig_label}" successfully uploaded to module!', 'success')
                 return redirect(url_for('faculty.module_detail', module_id=mod.id))
 
         elif action == 'delete_file':
@@ -254,12 +262,18 @@ def module_detail(module_id):
             file_obj = File.query.get(file_id)
             if file_obj:
                 filename = file_obj.filename
-                full_path = os.path.join(current_app.root_path, file_obj.filepath.lstrip('/'))
-                if os.path.exists(full_path):
-                    try:
-                        os.remove(full_path)
-                    except Exception:
-                        pass
+                rel = (file_obj.filepath or '').lstrip('/')
+                if rel.startswith('files/'):
+                    parts = rel.split('/', 2)
+                    if len(parts) == 3:
+                        delete_stored_file(parts[1], parts[2])
+                else:
+                    full_path = os.path.join(current_app.root_path, rel)
+                    if full_path and os.path.isfile(full_path):
+                        try:
+                            os.remove(full_path)
+                        except Exception:
+                            pass
                 db.session.delete(file_obj)
                 db.session.commit()
                 flash(f'File "{filename}" removed from module.', 'warning')
@@ -276,12 +290,11 @@ def module_detail(module_id):
             attachment_path = None
             uploaded_file = request.files.get('attachment')
             if uploaded_file and uploaded_file.filename != '':
-                filename = secure_filename(uploaded_file.filename)
-                upload_folder = os.path.join(current_app.root_path, 'static', 'uploads', 'assignments')
-                os.makedirs(upload_folder, exist_ok=True)
-                file_path = os.path.join(upload_folder, filename)
-                uploaded_file.save(file_path)
-                attachment_path = f"/static/uploads/assignments/{filename}"
+                try:
+                    _, attachment_path, _ = validate_and_save_upload(uploaded_file, category='assignments')
+                except ValueError as err:
+                    flash(str(err), 'danger')
+                    return redirect(url_for('faculty.module_detail', module_id=mod.id))
 
             new_assignment = Assignment(
                 module_id=mod.id,

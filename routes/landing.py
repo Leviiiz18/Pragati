@@ -7,6 +7,8 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from flask_login import current_user
 
 from models import db, AccessRequest
+from extensions import limiter
+from services.mailer import send_demo_request_notifications
 
 landing_bp = Blueprint('landing', __name__)
 
@@ -49,6 +51,8 @@ def has_platform_access():
 
 
 def dashboard_url_for(user):
+    if user.role == 'platform_admin':
+        return url_for('platform_admin.dashboard')
     if user.role in ['super_admin', 'principal']:
         return url_for('super_admin.dashboard')
     if user.role == 'hod':
@@ -73,8 +77,19 @@ def pricing():
     return render_template('landing/pricing.html', has_access=has_platform_access())
 
 
+@landing_bp.route('/privacy')
+def privacy():
+    return render_template('landing/privacy.html')
+
+
+@landing_bp.route('/terms')
+def terms():
+    return render_template('landing/terms.html')
+
+
 
 @landing_bp.route('/request-access', methods=['GET', 'POST'])
+@limiter.limit('10 per hour', methods=['POST'])
 def request_access():
     form = {}
     errors = {}
@@ -127,12 +142,14 @@ def request_access():
             )
             db.session.add(req)
             db.session.commit()
+            send_demo_request_notifications(req)
             return render_template('landing/request_submitted.html', req=req, duplicate=False)
 
     return render_template('landing/request_access.html', form=form, errors=errors, roles=ROLE_CHOICES)
 
 
 @landing_bp.route('/activate', methods=['GET', 'POST'])
+@limiter.limit('15 per 5 minutes', methods=['POST'])
 def activate():
     if current_user.is_authenticated:
         return redirect(dashboard_url_for(current_user))

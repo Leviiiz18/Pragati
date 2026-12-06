@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Campus Profile & Institutional Administration — Pragati by Kalpkrats{% endblock %}
+{% block title %}Campus Profile & Institutional Administration — Pragati by KalpKrafts{% endblock %}
 
 {% block content %}
 <div class="w-full space-y-6 pb-12 antialiased">
@@ -118,7 +118,7 @@
                 </ul>
 
                 <div class="pt-2 text-[11px] text-slate-400 border-t border-slate-100">
-                    <span class="font-bold text-slate-600">Note:</span> Institutional Super Administrators manage their individual campus operations. Global platform licensing &amp; early access provisioning are handled by Kalpkrats Platform Masters.
+                    <span class="font-bold text-slate-600">Note:</span> Institutional Super Administrators manage their individual campus operations. Global platform licensing &amp; early access provisioning are handled by KalpKrafts Platform Masters.
                 </div>
             </div>
         </div>
@@ -190,6 +190,9 @@
                     </div>
                 </form>
             </div>
+
+            <!-- Account Security / Change Password -->
+            {% include 'components/change_password_card.html' %}
 
             <!-- Card 4: Quick Navigation to Core Modules -->
             <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-3">

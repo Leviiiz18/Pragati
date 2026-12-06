@@ -3,11 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Pragati by Kalpkrats — Intelligent Campus OS{% endblock %}</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}Pragati by KalpKrafts — Intelligent Campus OS{% endblock %}</title>
+    <script>
+        (function () {
+            function getCsrfToken() {
+                const m = document.querySelector('meta[name="csrf-token"]');
+                return m ? m.getAttribute('content') : '';
+            }
+            function injectFormToken(form) {
+                if (!form || (form.method || '').toLowerCase() !== 'post') return;
+                if (form.querySelector('input[name="csrf_token"]')) return;
+                const token = getCsrfToken();
+                if (!token) return;
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'csrf_token';
+                input.value = token;
+                form.appendChild(input);
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('form').forEach(injectFormToken);
+            });
+            document.addEventListener('submit', function (e) {
+                injectFormToken(e.target);
+            }, true);
+
+            const origFetch = window.fetch;
+            if (origFetch) {
+                window.fetch = function (input, init) {
+                    const opts = init ? Object.assign({}, init) : {};
+                    const method = (opts.method || (input && input.method) || 'GET').toUpperCase();
+                    const urlStr = typeof input === 'string' ? input : (input && input.url) || '';
+                    const isSameOrigin = !urlStr || urlStr.startsWith('/') || urlStr.startsWith(window.location.origin);
+                    if (isSameOrigin && !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
+                        const headers = new Headers(opts.headers || {});
+                        if (!headers.has('X-CSRFToken') && !headers.has('X-CSRF-Token')) {
+                            const token = getCsrfToken();
+                            if (token) headers.set('X-CSRFToken', token);
+                        }
+                        opts.headers = headers;
+                    }
+                    return origFetch.call(this, input, opts);
+                };
+            }
+        })();
+    </script>
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/pragati_logo.svg') }}">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Compiled Static Tailwind CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.min.css') }}?v=4.0">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -85,9 +130,9 @@
                 <div class="flex items-center justify-between h-16 gap-2 lg:gap-4">
                     
                     <!-- Left: Pragati Brand Identity -->
-                    <a href="/" class="flex items-center flex-shrink-0 group py-1" title="Pragati by Kalpkrats">
+                    <a href="/" class="flex items-center flex-shrink-0 group py-1" title="Pragati by KalpKrafts">
                         <img src="{{ url_for('static', filename='images/pragati-by-kk-photoroom.png') }}?v=3" 
-                             alt="Pragati by Kalpkrats" 
+                             alt="Pragati by KalpKrafts" 
                              class="h-7 sm:h-8 md:h-8.5 w-auto max-w-[160px] sm:max-w-[185px] object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-2xs">
                     </a>
 
@@ -105,6 +150,10 @@
                         <a href="{{ url_for('super_admin.faculty') }}" class="top-nav-link flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent whitespace-nowrap flex-shrink-0">
                             <i class="fa-solid fa-chalkboard-user text-slate-400"></i>
                             <span>Faculty &amp; HODs</span>
+                        </a>
+                        <a href="{{ url_for('super_admin.compliance') }}" class="top-nav-link flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent whitespace-nowrap flex-shrink-0">
+                            <i class="fa-solid fa-file-shield text-slate-400"></i>
+                            <span>Compliance</span>
                         </a>
                         <a href="{{ url_for('super_admin.profile') }}" class="top-nav-link flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent whitespace-nowrap flex-shrink-0">
                             <i class="fa-solid fa-building-columns text-slate-400"></i>
@@ -152,6 +201,14 @@
                                                 <a href="{{ url_for('super_admin.profile') }}" onclick="closeNavModules();" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-indigo-600 transition">
                                                     <i class="fa-solid fa-building-columns text-indigo-500 w-4 text-center"></i>
                                                     <span>Campus Profile &amp; Records</span>
+                                                </a>
+                                                <a href="{{ url_for('super_admin.compliance') }}" onclick="closeNavModules();" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-indigo-600 transition">
+                                                    <i class="fa-solid fa-file-shield text-emerald-500 w-4 text-center"></i>
+                                                    <span>Compliance &amp; NAAC Exports</span>
+                                                </a>
+                                                <a href="{{ url_for('super_admin.audit_logs') }}" onclick="closeNavModules();" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-indigo-600 transition">
+                                                    <i class="fa-solid fa-clock-rotate-left text-indigo-500 w-4 text-center"></i>
+                                                    <span>Immutable Audit Trail</span>
                                                 </a>
                                                 <a href="{{ url_for('super_admin.dashboard') }}#noticeModal" onclick="closeNavModules(); if(window.openNoticeModal){openNoticeModal();}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-indigo-600 transition cursor-pointer">
                                                     <i class="fa-solid fa-bullhorn text-indigo-500 w-4 text-center"></i>
@@ -516,6 +573,14 @@
                     <i class="fa-solid fa-chalkboard-user text-slate-400"></i>
                     <span>Faculty &amp; HODs</span>
                 </a>
+                <a href="{{ url_for('super_admin.compliance') }}" class="top-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100">
+                    <i class="fa-solid fa-file-shield text-slate-400"></i>
+                    <span>Compliance &amp; Exports</span>
+                </a>
+                <a href="{{ url_for('super_admin.audit_logs') }}" class="top-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100">
+                    <i class="fa-solid fa-clock-rotate-left text-slate-400"></i>
+                    <span>Audit Trail</span>
+                </a>
                 <a href="{{ url_for('super_admin.dashboard') }}#setupCard" onclick="if(window.scrollToSection){scrollToSection('setupCard');}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100">
                     <i class="fa-solid fa-building-columns text-slate-400"></i>
                     <span>Campus Setup</span>
@@ -664,28 +729,13 @@
 
         <!-- Main Content Area: Full-Width, Spacious & Free from Sidebar Squishing -->
         <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6 cool-canvas-bg transition-all flex flex-col">
-            {% with messages = get_flashed_messages(with_categories=true) %}
-              {% if messages %}
-                <div class="mb-6 space-y-3">
-                {% for category, message in messages %}
-                  <div class="p-4 rounded-2xl flex items-center justify-between text-sm border shadow-sm cool-card
-                    {% if category == 'success' %} bg-emerald-50 border-emerald-200 text-emerald-900
-                    {% elif category == 'danger' %} bg-rose-50 border-rose-200 text-rose-900
-                    {% else %} bg-blue-50 border-blue-200 text-blue-900 {% endif %}">
-                      <div class="flex items-center gap-3">
-                          <i class="fa-solid {% if category == 'success' %}fa-circle-check text-slate-400{% elif category == 'danger' %}fa-triangle-exclamation text-rose-600{% else %}fa-circle-info text-slate-400{% endif %} text-base"></i>
-                          <span class="font-bold">{{ message }}</span>
-                      </div>
-                  </div>
-                {% endfor %}
-                </div>
-              {% endif %}
-            {% endwith %}
-
             {% block content %}{% endblock %}
         </main>
     </div>
     {% endblock %}
+
+    <!-- Shared Floating Toast Notifications (covers Login + all Dashboards) -->
+    {% include 'components/toast_notifications.html' %}
 
     <!-- Global Search & Command Modal (Ctrl + K) -->
     <div id="commandCenterModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-200">

@@ -14,6 +14,7 @@ class Institution(BaseModel):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(150), nullable=False, default="Nitte University")
     code = db.Column(db.String(20), nullable=False, default="NU") # Pre-fed university abbreviation e.g. NU
+    domain = db.Column(db.String(120), nullable=False, default="pragati.edu") # Configurable college email domain
     address = db.Column(db.String(250), default="Mangaluru, Karnataka, India")
 
 class Department(BaseModel):
@@ -26,6 +27,9 @@ class Department(BaseModel):
 
 class User(BaseModel, UserMixin):
     __tablename__ = 'user'
+    __table_args__ = (
+        db.Index('ix_user_role_dept_status', 'role', 'department', 'status'),
+    )
     id = db.Column(db.Integer, primary_key=True)
     registration_id = db.Column(db.String(50), unique=True, nullable=True) # Auto-generated e.g. NU23UCA054
     employee_id = db.Column(db.String(50), unique=True, nullable=True) # Auto-generated e.g. NU26FAC001
@@ -35,6 +39,7 @@ class User(BaseModel, UserMixin):
     role = db.Column(db.String(20), nullable=False) # super_admin, principal, hod, faculty, student, staff
     department = db.Column(db.String(100))
     status = db.Column(db.String(20), default='active') # active, suspended
+    must_change_password = db.Column(db.Boolean, default=False)
     
     # Section 1: Personal & Identification Details
     first_name = db.Column(db.String(50), nullable=True)
@@ -142,6 +147,9 @@ class Subject(BaseModel):
     events = db.relationship('Event', backref='subject', lazy=True, cascade="all, delete-orphan")
 
 class Enrollment(BaseModel):
+    __table_args__ = (
+        db.Index('ix_enrollment_student_subject', 'student_id', 'subject_id'),
+    )
     id = db.Column(db.Integer, primary_key=True)
     student_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     subject_id = db.Column(db.Integer, db.ForeignKey('subject.id'), nullable=False)
@@ -199,6 +207,10 @@ class DocumentChunk(BaseModel):
     embedding = db.Column(db.Text, nullable=False)
 
 class AttendanceRecord(BaseModel):
+    __table_args__ = (
+        db.Index('ix_att_student_subj_date', 'student_id', 'subject_id', 'date'),
+        db.Index('ix_att_date_status', 'date', 'status'),
+    )
     id = db.Column(db.Integer, primary_key=True)
     student_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     subject_id = db.Column(db.Integer, db.ForeignKey('subject.id'), nullable=False)
@@ -236,6 +248,10 @@ class ExamResult(BaseModel):
     exam = db.relationship('Exam', backref='results')
 
 class TimetableSlot(BaseModel):
+    __table_args__ = (
+        db.Index('ix_tt_day_faculty', 'day', 'faculty_id'),
+        db.Index('ix_tt_day_subject', 'day', 'subject_id'),
+    )
     id = db.Column(db.Integer, primary_key=True)
     day = db.Column(db.String(20), nullable=False) # Monday, Tuesday, ...
     start_time = db.Column(db.String(10), nullable=False) # 09:00
@@ -344,6 +360,9 @@ class AssignmentSubmission(BaseModel):
     student = db.relationship('User', backref=db.backref('assignment_submissions', lazy=True, cascade="all, delete-orphan"))
 
 class Notification(BaseModel):
+    __table_args__ = (
+        db.Index('ix_notif_user_read_created', 'user_id', 'is_read', 'created_at'),
+    )
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     title = db.Column(db.String(200), nullable=False)
@@ -376,3 +395,37 @@ class AccessRequest(BaseModel):
     @property
     def reference(self):
         return f"REQ-{self.id:05d}"
+
+
+class AcademicTerm(BaseModel):
+    """Academic year / semester term for partitioning curricula, attendance, and rollover."""
+    __tablename__ = 'academic_term'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False, unique=True)  # e.g. "2026-27 Odd Semester"
+    code = db.Column(db.String(30), nullable=False, unique=True)   # e.g. "AY26-ODD"
+    start_date = db.Column(db.Date, nullable=True)
+    end_date = db.Column(db.Date, nullable=True)
+    is_active = db.Column(db.Boolean, default=False, index=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class AuditLog(BaseModel):
+    """Immutable institutional audit trail for compliance, grading, attendance, and roster changes."""
+    __tablename__ = 'audit_log'
+    __table_args__ = (
+        db.Index('ix_audit_entity_created', 'entity_type', 'created_at'),
+        db.Index('ix_audit_actor_created', 'actor_id', 'created_at'),
+    )
+    id = db.Column(db.Integer, primary_key=True)
+    actor_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=True)
+    actor_name = db.Column(db.String(120), nullable=False, default='System')
+    actor_role = db.Column(db.String(30), nullable=False, default='system')
+    action = db.Column(db.String(80), nullable=False, index=True)      # e.g. student.enrolled, attendance.marked
+    entity_type = db.Column(db.String(50), nullable=False)             # student, faculty, attendance, grade, key, term
+    entity_id = db.Column(db.String(64), nullable=True)
+    summary = db.Column(db.String(350), nullable=False)
+    before_json = db.Column(db.Text, nullable=True)
+    after_json = db.Column(db.Text, nullable=True)
+    ip_address = db.Column(db.String(64), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+
